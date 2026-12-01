@@ -1,0 +1,489 @@
+{
+  "version": "niche-v1",
+  "selection": "Author-designed diagnostic topics selected before running these queries; seed-paper and domain bias remain. Niche describes scope, not measured corpus frequency.",
+  "seed": 20261022,
+  "top_k": 10,
+  "pool_depth": 10,
+  "topics": [
+    {
+      "id": "N01",
+      "domain": "machine_learning",
+      "name": "Certified removal from linear models",
+      "split": "development",
+      "intent": "Removal of selected training data from an already trained linear model; Formal certification or a statistical guarantee relative to retraining",
+      "required_facets": [
+        "Removal of selected training data from an already trained linear model",
+        "Formal certification or a statistical guarantee relative to retraining"
+      ],
+      "near_misses": [
+        "Catastrophic forgetting while learning new tasks",
+        "Output suppression without removal guarantees",
+        "Unlearning only in nonlinear models without applicability to linear models"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2106.15093",
+          "url": "https://arxiv.org/abs/2106.15093",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N01-technical",
+          "variant": "technical",
+          "text": "certified machine unlearning for linear models"
+        },
+        {
+          "id": "N01-description",
+          "variant": "description",
+          "text": "removing selected training records from a linear predictor with a guarantee comparable to retraining without them"
+        },
+        {
+          "id": "N01-scenario",
+          "variant": "scenario",
+          "text": "A linear model has learned from records that must be deleted. How can their influence be removed with a formal guarantee relative to training without those records?"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "domain": "machine_learning",
+      "name": "Denoising from single noisy observations",
+      "split": "test",
+      "intent": "Image denoising learned without clean training targets; No requirement for two independent noisy captures of the same scene",
+      "required_facets": [
+        "Image denoising learned without clean training targets",
+        "No requirement for two independent noisy captures of the same scene"
+      ],
+      "near_misses": [
+        "Noise2Noise methods requiring paired captures",
+        "Supervised denoisers requiring clean targets",
+        "Image generation rather than denoising existing observations"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1811.10980",
+          "url": "https://arxiv.org/abs/1811.10980",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N02-technical",
+          "variant": "technical",
+          "text": "self-supervised blind-spot image denoising without clean targets or paired noisy observations"
+        },
+        {
+          "id": "N02-description",
+          "variant": "description",
+          "text": "learning to clean images when each scene has only one noisy observation and no clean reference"
+        },
+        {
+          "id": "N02-scenario",
+          "variant": "scenario",
+          "text": "I have one noisy microscope image per scene, no clean examples and no repeated captures. Which learning methods can remove the noise using those images alone?"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "domain": "machine_learning",
+      "name": "Reconstructing private inputs from gradients",
+      "split": "test",
+      "intent": "Adversary observes shared gradients or closely related model updates; Reconstructs training input content",
+      "required_facets": [
+        "Adversary observes shared gradients or closely related model updates",
+        "Reconstructs training input content"
+      ],
+      "near_misses": [
+        "Membership inference without reconstruction",
+        "Gradient compression for communication efficiency",
+        "Privacy defenses without analysis of reconstruction threats"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1906.08935",
+          "url": "https://arxiv.org/abs/1906.08935",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N03-technical",
+          "variant": "technical",
+          "text": "gradient inversion attacks reconstructing private training inputs from shared gradients"
+        },
+        {
+          "id": "N03-description",
+          "variant": "description",
+          "text": "recovering the original private training examples from the parameter updates a learner shares"
+        },
+        {
+          "id": "N03-scenario",
+          "variant": "scenario",
+          "text": "A participant shares gradients but hides its training examples. Can an attacker reconstruct the examples from those gradients?"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "domain": "machine_learning",
+      "name": "Combining fine-tuning directions in weight space",
+      "split": "development",
+      "intent": "Fine-tuned models share a pretrained origin; Weight-space arithmetic or merging transfers or combines task behavior",
+      "required_facets": [
+        "Fine-tuned models share a pretrained origin",
+        "Weight-space arithmetic or merging transfers or combines task behavior"
+      ],
+      "near_misses": [
+        "Ensembling predictions only",
+        "Combining datasets followed by retraining",
+        "Retrieval of external tools rather than modification of weights"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2212.04089",
+          "url": "https://arxiv.org/abs/2212.04089",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N04-technical",
+          "variant": "technical",
+          "text": "task arithmetic merging fine-tuned models using weight differences from a shared pretrained initialization"
+        },
+        {
+          "id": "N04-description",
+          "variant": "description",
+          "text": "combining skills by adding changes in model weights learned from the same starting model"
+        },
+        {
+          "id": "N04-scenario",
+          "variant": "scenario",
+          "text": "Several models were fine-tuned from the same starting weights. Can I combine their skills by manipulating their weight changes rather than training a new model?"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "domain": "machine_learning",
+      "name": "Transport-based adaptation without target labels",
+      "split": "test",
+      "intent": "Labeled source and unlabeled target domain adaptation; Optimal transport or transportation-plan alignment is central",
+      "required_facets": [
+        "Labeled source and unlabeled target domain adaptation",
+        "Optimal transport or transportation-plan alignment is central"
+      ],
+      "near_misses": [
+        "Transport for image generation only",
+        "Supervised target adaptation requiring target labels",
+        "Generic domain adaptation without transportation-based alignment"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1507.00504",
+          "url": "https://arxiv.org/abs/1507.00504",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N05-technical",
+          "variant": "technical",
+          "text": "optimal transport unsupervised domain adaptation aligning labeled source and unlabeled target distributions"
+        },
+        {
+          "id": "N05-description",
+          "variant": "description",
+          "text": "moving a labeled source distribution toward an unlabeled target distribution through a minimum-cost matching plan"
+        },
+        {
+          "id": "N05-scenario",
+          "variant": "scenario",
+          "text": "I have labels in one domain and only unlabeled data in another. Can a minimum-cost transport plan align them so a classifier transfers?"
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "domain": "statistics",
+      "name": "Prediction coverage under covariate shift",
+      "split": "test",
+      "intent": "Prediction sets or intervals with conformal-style coverage guarantees; Covariate shift handled by weighting or equivalent adjustment",
+      "required_facets": [
+        "Prediction sets or intervals with conformal-style coverage guarantees",
+        "Covariate shift handled by weighting or equivalent adjustment"
+      ],
+      "near_misses": [
+        "Calibration only under exchangeable data with no shift treatment",
+        "Arbitrary concept drift treated as equivalent to covariate shift",
+        "Point prediction accuracy without interval coverage"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1904.06019",
+          "url": "https://arxiv.org/abs/1904.06019",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N06-technical",
+          "variant": "technical",
+          "text": "importance-weighted conformal prediction under covariate shift with invariant conditional response"
+        },
+        {
+          "id": "N06-description",
+          "variant": "description",
+          "text": "prediction intervals with coverage guarantees when input frequencies change but the relationship between inputs and outcomes stays the same"
+        },
+        {
+          "id": "N06-scenario",
+          "variant": "scenario",
+          "text": "Deployment inputs occur at different frequencies from calibration inputs, while the outcome given an input follows the same law. How can prediction intervals account for this shift and retain coverage guarantees?"
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "domain": "machine_learning",
+      "name": "Adapting with unlabeled test data alone",
+      "split": "test",
+      "intent": "Adaptation at inference using unlabeled target/test data and existing model; Prediction entropy or confidence objective; no required source training data",
+      "required_facets": [
+        "Adaptation at inference using unlabeled target/test data and existing model",
+        "Prediction entropy or confidence objective; no required source training data"
+      ],
+      "near_misses": [
+        "Source-dependent retraining",
+        "Supervised adaptation requiring deployment labels",
+        "Measuring uncertainty without model adaptation"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2006.10726",
+          "url": "https://arxiv.org/abs/2006.10726",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N07-technical",
+          "variant": "technical",
+          "text": "fully test-time adaptation using entropy minimization without source data or target labels"
+        },
+        {
+          "id": "N07-description",
+          "variant": "description",
+          "text": "updating a deployed model using only incoming unlabeled test examples and its existing parameters"
+        },
+        {
+          "id": "N07-scenario",
+          "variant": "scenario",
+          "text": "My deployed classifier sees corrupted inputs. I have its weights and incoming unlabeled examples, but cannot access the training data. How can it adapt by reducing uncertainty in its predictions?"
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "domain": "machine_learning",
+      "name": "Long-range message bottlenecks in graphs",
+      "split": "test",
+      "intent": "Long-range information propagation in graph neural networks; Compression or structural bottleneck of many messages into limited representations",
+      "required_facets": [
+        "Long-range information propagation in graph neural networks",
+        "Compression or structural bottleneck of many messages into limited representations"
+      ],
+      "near_misses": [
+        "Over-smoothing alone without a message bottleneck connection",
+        "Generic graph classification benchmarks",
+        "Communication bottlenecks in distributed hardware"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2006.05205",
+          "url": "https://arxiv.org/abs/2006.05205",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N08-technical",
+          "variant": "technical",
+          "text": "graph neural network over-squashing long-range messages compressed into fixed-size representations"
+        },
+        {
+          "id": "N08-description",
+          "variant": "description",
+          "text": "graph models losing distant information because too many messages must pass through a small bottleneck"
+        },
+        {
+          "id": "N08-scenario",
+          "variant": "scenario",
+          "text": "A node prediction depends on far-away nodes, but their messages must pass through a narrow part of the graph into fixed-size vectors. What explains or alleviates this loss of information?"
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "domain": "astrophysics",
+      "name": "Laser-noise cancellation with delayed links",
+      "split": "development",
+      "intent": "Space-based laser interferometric gravitational-wave detection; Delayed combinations of inter-spacecraft measurements suppress laser frequency noise",
+      "required_facets": [
+        "Space-based laser interferometric gravitational-wave detection",
+        "Delayed combinations of inter-spacecraft measurements suppress laser frequency noise"
+      ],
+      "near_misses": [
+        "Ground-based detector denoising only",
+        "Stabilizing an individual laser without delayed-link combination",
+        "Gravitational-wave source inference without instrument noise cancellation"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2107.08174",
+          "url": "https://arxiv.org/abs/2107.08174",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N09-technical",
+          "variant": "technical",
+          "text": "LISA time-delay interferometry cancellation of laser frequency noise with delayed link combinations"
+        },
+        {
+          "id": "N09-description",
+          "variant": "description",
+          "text": "canceling laser fluctuations by combining time-shifted measurements between spacecraft in a gravitational-wave detector"
+        },
+        {
+          "id": "N09-scenario",
+          "variant": "scenario",
+          "text": "Laser fluctuations overwhelm a space-based gravitational-wave signal. How can measurements between spacecraft be combined with appropriate time shifts to cancel that noise?"
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "domain": "astrophysics",
+      "name": "Lensing of unresolved stars in Andromeda",
+      "split": "test",
+      "intent": "Unresolved stellar populations in M31/Andromeda studied through pixel microlensing; Compact halo objects or dark-matter constraints are a target",
+      "required_facets": [
+        "Unresolved stellar populations in M31/Andromeda studied through pixel microlensing",
+        "Compact halo objects or dark-matter constraints are a target"
+      ],
+      "near_misses": [
+        "Resolved Galactic stellar microlensing without the M31 connection",
+        "Strong lensing of distant galaxies",
+        "Ordinary variable stars without lensing interpretation"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "astro-ph/0004254",
+          "url": "https://arxiv.org/abs/astro-ph/0004254",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N10-technical",
+          "variant": "technical",
+          "text": "pixel lensing of unresolved stars in M31 to constrain compact halo dark matter"
+        },
+        {
+          "id": "N10-description",
+          "variant": "description",
+          "text": "looking for temporary brightening of unresolved stars in Andromeda to test whether its halo contains compact dark objects"
+        },
+        {
+          "id": "N10-scenario",
+          "variant": "scenario",
+          "text": "Individual stars in Andromeda cannot be resolved. Can changes in the total light of small image regions reveal gravitational magnification events and constrain compact objects in the halo?"
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "domain": "quantum_physics",
+      "name": "Nonthermal revivals from special eigenstates",
+      "split": "test",
+      "intent": "Many-body quantum scars or corresponding special embedded nonthermal eigenstates; Revivals or persistent dynamics in constrained interacting atom/spin chains",
+      "required_facets": [
+        "Many-body quantum scars or corresponding special embedded nonthermal eigenstates",
+        "Revivals or persistent dynamics in constrained interacting atom/spin chains"
+      ],
+      "near_misses": [
+        "Single-particle quantum scars only",
+        "Many-body localization explained solely by disorder",
+        "Generic thermalization without the special-state mechanism"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1711.03528",
+          "url": "https://arxiv.org/abs/1711.03528",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N11-technical",
+          "variant": "technical",
+          "text": "quantum many-body scars nonthermal revivals in constrained Rydberg atom chains"
+        },
+        {
+          "id": "N11-description",
+          "variant": "description",
+          "text": "persistent oscillations in an interacting atom chain caused by a small set of unusual states inside an otherwise thermalizing spectrum"
+        },
+        {
+          "id": "N11-scenario",
+          "variant": "scenario",
+          "text": "A constrained chain of excited atoms repeatedly returns near its initial pattern instead of rapidly thermalizing. Can special eigenstates embedded in its spectrum explain these revivals?"
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "domain": "condensed_matter",
+      "name": "Topologically protected soft mechanical edges",
+      "split": "development",
+      "intent": "Mechanical spring or frame lattices near isostatic/Maxwell constraint balance; Topology accounts for localized floppy or zero-frequency boundary modes",
+      "required_facets": [
+        "Mechanical spring or frame lattices near isostatic/Maxwell constraint balance",
+        "Topology accounts for localized floppy or zero-frequency boundary modes"
+      ],
+      "near_misses": [
+        "Electronic topological insulators without mechanical analogues",
+        "Generic acoustic band gaps without soft boundary modes",
+        "Mechanical flexibility without a topological explanation"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1308.0554",
+          "url": "https://arxiv.org/abs/1308.0554",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N12-technical",
+          "variant": "technical",
+          "text": "topological floppy boundary modes in isostatic spring lattices"
+        },
+        {
+          "id": "N12-description",
+          "variant": "description",
+          "text": "spring networks whose edges can move easily because of their bulk topology while constraints balance degrees of freedom"
+        },
+        {
+          "id": "N12-scenario",
+          "variant": "scenario",
+          "text": "In a spring lattice with just enough constraints to balance motion, can bulk topology produce soft edge motions that survive local perturbations?"
+        }
+      ]
+    }
+  ]
+}

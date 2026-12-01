@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore arXiv research with keyword, semantic, and hybrid search. Find papers by title or author.">
+  <title>Hybrid Semantic Search for Scientific Literature Discovery | Research paper search</title>
+  <link rel="stylesheet" href="/static/simple.css?v=2"><script src="/static/simple.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#query">Skip to search</a>
+  <header class="site-header"><div class="nav-inner">
+    <a class="brand" href="/" aria-label="Hybrid Semantic Search for Scientific Literature Discovery home"><span>Hybrid Semantic Search for Scientific Literature Discovery</span></a>
+    
+    <span class="connection" id="connection"><span class="connection-dot" aria-hidden="true"></span><span id="connection-label">Connecting to library</span></span>
+  </div></header>
+  <main>
+    <section class="hero"><h1>Search arXiv papers</h1><p class="hero-description">Explore 3.2 million papers by topic, exact title, or author.</p></section>
+    <section class="search-shell" aria-label="Search the library">
+      <form id="search-form">
+        <div class="search-modes" role="tablist" aria-label="Search mode">
+          <button type="button" role="tab" aria-selected="true" aria-controls="query-panel" id="mode-research" data-mode="research">Research question</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="query-panel" tabindex="-1" id="mode-lookup" data-mode="lookup">Title or author</button>
+        </div>
+        <div id="query-panel" role="tabpanel" aria-labelledby="mode-research">
+          <label class="sr-only" for="query" id="query-label">Research query</label>
+          <div class="search-bar"><svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="query" type="search" maxlength="2000" autocomplete="off" placeholder="Describe a research topic or ask a question" required><button class="search-button" id="search-button" type="submit"><span id="button-label">Search papers</span></button></div>
+          <div class="search-options"><div class="control" id="model-control"><label for="model">Semantic model</label><select id="model"><option value="qwen3" selected>Qwen3</option><option value="specter2">SPECTER2</option></select></div><div class="control"><label for="top-k">Results</label><select id="top-k"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="30">30</option></select></div><p id="mode-hint">Search titles and abstracts by meaning and keywords.</p></div>
+          <details class="refine-options"><summary>Refine your search</summary><div class="refine-grid">
+            <div class="control"><label for="category-filter">Research category</label><select id="category-filter"><option value="">All categories</option></select></div>
+            <div class="control"><label for="year-min">From year</label><input id="year-min" type="number" min="1800" max="2100" placeholder="Any"></div>
+            <div class="control"><label for="year-max">To year</label><input id="year-max" type="number" min="1800" max="2100" placeholder="Any"></div>
+            <div class="control"><label for="sort-order">Sort results</label><select id="sort-order"><option value="relevance">Relevance</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+          </div><p class="option-note">Dates use the original submission. Research date sorting orders the retrieved candidate pool.</p>
+          <div id="research-refinements"><label class="check-option"><input type="checkbox" id="recency-boost"> Gently favour recent papers in hybrid results</label><p class="option-note">Up to 15% extra weight, with a five-year half-life. Relevance sorting only.</p>
+          <label class="check-option"><input type="checkbox" id="ai-reformulate" disabled> Try an AI-reformulated question</label><p class="option-note" id="ai-hint">Gemini is not configured. Original search works locally.</p></div></details>
+        </div>
+      </form>
+    </section>
+    <section class="starting-points" id="starting-points" aria-label="Example searches"><span>Examples</span><button data-example="research">Memory-efficient model training </button><button data-example="title">Attention Is All You Need </button><button data-example="author">Ashish Vaswani </button></section>
+    <div id="status" class="status-message" role="status" aria-live="polite"></div>
+    <section id="matches" aria-label="Title and author matches" hidden></section>
+    <section id="result-area" aria-label="Search results" aria-busy="false" hidden>
+      <div class="result-heading"><div><h2 id="result-title">Search results</h2><p id="result-description"></p></div><span class="result-count" id="result-count"></span></div>
+      <div class="results-toolbar" id="results-toolbar"><div class="method-tabs" role="group" aria-label="Retrieval method"><button type="button" data-method="hybrid" aria-pressed="true">Hybrid</button><button type="button" data-method="dense" aria-pressed="false">Semantic</button><button type="button" data-method="bm25" aria-pressed="false">Keyword</button><button type="button" data-method="assisted" id="assisted-tab" aria-pressed="false" hidden>AI-assisted hybrid</button></div><button class="compare-button" id="compare-button" type="button" aria-pressed="false"> Compare methods</button></div>
+      <div id="rewrite-note" class="rewrite-note" hidden></div>
+      <div id="results"></div>
+    </section>
+  </main>
+  <footer><span>Paper metadata from <a href="https://arxiv.org/">arXiv</a></span><a href="/lab">Evaluation lab</a></footer>
+</body>
+</html>

@@ -1,0 +1,490 @@
+{
+  "version": "niche-v2",
+  "selection": "Problem-description diagnostic set. Research names, acronyms and distinctive specialist phrases are deliberately avoided. Shared ordinary vocabulary remains. Same needs and relevance facets as niche-v1; edited without inspecting its rankings. This is a vocabulary-mismatch stress test, not a representative user-traffic benchmark.",
+  "seed": 20261022,
+  "top_k": 10,
+  "pool_depth": 10,
+  "topics": [
+    {
+      "id": "N01",
+      "domain": "machine_learning",
+      "name": "Certified removal from linear models",
+      "split": "development",
+      "intent": "Removal of selected training data from an already trained linear model; Formal certification or a statistical guarantee relative to retraining",
+      "required_facets": [
+        "Removal of selected training data from an already trained linear model",
+        "Formal certification or a statistical guarantee relative to retraining"
+      ],
+      "near_misses": [
+        "Catastrophic forgetting while learning new tasks",
+        "Output suppression without removal guarantees",
+        "Unlearning only in nonlinear models without applicability to linear models"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2106.15093",
+          "url": "https://arxiv.org/abs/2106.15093",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N01-brief",
+          "variant": "brief",
+          "text": "Undo the effect of selected examples on a predictor that adds up weighted inputs, with proof that the result matches leaving those examples out."
+        },
+        {
+          "id": "N01-description",
+          "variant": "description",
+          "text": "How can a predictor built by multiplying inputs by learned numbers and adding them up remove what it learned from selected records, with a guarantee comparable to learning again without those records?"
+        },
+        {
+          "id": "N01-scenario",
+          "variant": "scenario",
+          "text": "A predictor adds up measurements after multiplying each by a learned number. Some people ask for their records to be deleted. Can I remove their influence and prove the result is close to building the predictor without them?"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "domain": "machine_learning",
+      "name": "Denoising from single noisy observations",
+      "split": "test",
+      "intent": "Image denoising learned without clean training targets; No requirement for two independent noisy captures of the same scene",
+      "required_facets": [
+        "Image denoising learned without clean training targets",
+        "No requirement for two independent noisy captures of the same scene"
+      ],
+      "near_misses": [
+        "Noise2Noise methods requiring paired captures",
+        "Supervised denoisers requiring clean targets",
+        "Image generation rather than denoising existing observations"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1811.10980",
+          "url": "https://arxiv.org/abs/1811.10980",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N02-brief",
+          "variant": "brief",
+          "text": "Learn to clean up grainy pictures using just one imperfect picture of each scene and no clear examples."
+        },
+        {
+          "id": "N02-description",
+          "variant": "description",
+          "text": "How can a program learn to remove random speckles from pictures when there are no clean examples and no repeated photographs of the same scene?"
+        },
+        {
+          "id": "N02-scenario",
+          "variant": "scenario",
+          "text": "I have one grainy picture of each sample. I cannot take another picture or supply a clear version. Can a program learn to recover the underlying image from this collection alone?"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "domain": "machine_learning",
+      "name": "Reconstructing private inputs from gradients",
+      "split": "test",
+      "intent": "Adversary observes shared gradients or closely related model updates; Reconstructs training input content",
+      "required_facets": [
+        "Adversary observes shared gradients or closely related model updates",
+        "Reconstructs training input content"
+      ],
+      "near_misses": [
+        "Membership inference without reconstruction",
+        "Gradient compression for communication efficiency",
+        "Privacy defenses without analysis of reconstruction threats"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1906.08935",
+          "url": "https://arxiv.org/abs/1906.08935",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N03-brief",
+          "variant": "brief",
+          "text": "Rebuild private examples from the numerical corrections shared while a prediction program learns."
+        },
+        {
+          "id": "N03-description",
+          "variant": "description",
+          "text": "Can someone work out the original training pictures or text by observing the numerical changes a learner sends, even when the examples themselves stay hidden?"
+        },
+        {
+          "id": "N03-scenario",
+          "variant": "scenario",
+          "text": "A hospital keeps its records private but shares the numerical corrections computed while teaching a prediction program. Could someone use those corrections to recreate the records?"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "domain": "machine_learning",
+      "name": "Combining fine-tuning directions in weight space",
+      "split": "development",
+      "intent": "Fine-tuned models share a pretrained origin; Weight-space arithmetic or merging transfers or combines task behavior",
+      "required_facets": [
+        "Fine-tuned models share a pretrained origin",
+        "Weight-space arithmetic or merging transfers or combines task behavior"
+      ],
+      "near_misses": [
+        "Ensembling predictions only",
+        "Combining datasets followed by retraining",
+        "Retrieval of external tools rather than modification of weights"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2212.04089",
+          "url": "https://arxiv.org/abs/2212.04089",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N04-brief",
+          "variant": "brief",
+          "text": "Combine abilities by adding the weight changes of programs taught from the same starting point."
+        },
+        {
+          "id": "N04-description",
+          "variant": "description",
+          "text": "If several copies of one prediction program learn different skills, can I combine their changes to the internal numbers to obtain those skills without another training run?"
+        },
+        {
+          "id": "N04-scenario",
+          "variant": "scenario",
+          "text": "I copied the same starting program and taught each copy a different job. Can I add or subtract their changes from the starting numbers to combine abilities in one copy, without teaching it again?"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "domain": "machine_learning",
+      "name": "Transport-based adaptation without target labels",
+      "split": "test",
+      "intent": "Labeled source and unlabeled target domain adaptation; Optimal transport or transportation-plan alignment is central",
+      "required_facets": [
+        "Labeled source and unlabeled target domain adaptation",
+        "Optimal transport or transportation-plan alignment is central"
+      ],
+      "near_misses": [
+        "Transport for image generation only",
+        "Supervised target adaptation requiring target labels",
+        "Generic domain adaptation without transportation-based alignment"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1507.00504",
+          "url": "https://arxiv.org/abs/1507.00504",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N05-brief",
+          "variant": "brief",
+          "text": "Transfer a predictor to unlabeled examples by finding the cheapest way to move the labeled example cloud onto them."
+        },
+        {
+          "id": "N05-description",
+          "variant": "description",
+          "text": "Can a predictor trained on examples with answers work on a different collection without answers by assigning a cost to moving examples between the two collections and minimizing the total?"
+        },
+        {
+          "id": "N05-scenario",
+          "variant": "scenario",
+          "text": "I know the answers for one collection but not another. Can I match the collections by treating their examples as piles to be moved at minimum total cost, then transfer the predictor?"
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "domain": "statistics",
+      "name": "Prediction coverage under covariate shift",
+      "split": "test",
+      "intent": "Prediction sets or intervals with conformal-style coverage guarantees; Covariate shift handled by weighting or equivalent adjustment",
+      "required_facets": [
+        "Prediction sets or intervals with conformal-style coverage guarantees",
+        "Covariate shift handled by weighting or equivalent adjustment"
+      ],
+      "near_misses": [
+        "Calibration only under exchangeable data with no shift treatment",
+        "Arbitrary concept drift treated as equivalent to covariate shift",
+        "Point prediction accuracy without interval coverage"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1904.06019",
+          "url": "https://arxiv.org/abs/1904.06019",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N06-brief",
+          "variant": "brief",
+          "text": "Keep the promised success rate of prediction ranges when familiar kinds of inputs arrive in different proportions."
+        },
+        {
+          "id": "N06-description",
+          "variant": "description",
+          "text": "How can ranges around predictions still contain the answer at the promised rate when input types become more or less common, but the relationship between each input and its answer stays unchanged?"
+        },
+        {
+          "id": "N06-scenario",
+          "variant": "scenario",
+          "text": "A system gives ranges intended to contain the answer nine times out of ten. At deployment, some kinds of cases are more common than before, but the answer for a given kind follows the same rule. How can the ranges account for this?"
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "domain": "machine_learning",
+      "name": "Adapting with unlabeled test data alone",
+      "split": "test",
+      "intent": "Adaptation at inference using unlabeled target/test data and existing model; Prediction entropy or confidence objective; no required source training data",
+      "required_facets": [
+        "Adaptation at inference using unlabeled target/test data and existing model",
+        "Prediction entropy or confidence objective; no required source training data"
+      ],
+      "near_misses": [
+        "Source-dependent retraining",
+        "Supervised adaptation requiring deployment labels",
+        "Measuring uncertainty without model adaptation"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2006.10726",
+          "url": "https://arxiv.org/abs/2006.10726",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N07-brief",
+          "variant": "brief",
+          "text": "Adjust a deployed classifier using only new examples without answers by making its predictions less uncertain."
+        },
+        {
+          "id": "N07-description",
+          "variant": "description",
+          "text": "Can an existing picture classifier improve on unfamiliar-looking inputs by adjusting its internal numbers to make its answers more decisive, without old training examples or answers for the new pictures?"
+        },
+        {
+          "id": "N07-scenario",
+          "variant": "scenario",
+          "text": "My picture classifier performs badly on blurry pictures. I have its saved numbers and the incoming pictures, but no correct answers or original training set. Could making its predictions more decisive help it adjust?"
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "domain": "machine_learning",
+      "name": "Long-range message bottlenecks in graphs",
+      "split": "test",
+      "intent": "Long-range information propagation in graph neural networks; Compression or structural bottleneck of many messages into limited representations",
+      "required_facets": [
+        "Long-range information propagation in graph neural networks",
+        "Compression or structural bottleneck of many messages into limited representations"
+      ],
+      "near_misses": [
+        "Over-smoothing alone without a message bottleneck connection",
+        "Generic graph classification benchmarks",
+        "Communication bottlenecks in distributed hardware"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2006.05205",
+          "url": "https://arxiv.org/abs/2006.05205",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N08-brief",
+          "variant": "brief",
+          "text": "Explain why distant clues disappear when too many messages in a network must pass through a narrow connection."
+        },
+        {
+          "id": "N08-description",
+          "variant": "description",
+          "text": "Why can a predictor on connected objects miss distant clues when the clues must squeeze through a few links into a small fixed amount of memory?"
+        },
+        {
+          "id": "N08-scenario",
+          "variant": "scenario",
+          "text": "To predict something at one point in a network, I need information from many far-away points. Their messages all funnel through a narrow connection and get packed into a short list of numbers. How can this information loss be understood or reduced?"
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "domain": "astrophysics",
+      "name": "Laser-noise cancellation with delayed links",
+      "split": "development",
+      "intent": "Space-based laser interferometric gravitational-wave detection; Delayed combinations of inter-spacecraft measurements suppress laser frequency noise",
+      "required_facets": [
+        "Space-based laser interferometric gravitational-wave detection",
+        "Delayed combinations of inter-spacecraft measurements suppress laser frequency noise"
+      ],
+      "near_misses": [
+        "Ground-based detector denoising only",
+        "Stabilizing an individual laser without delayed-link combination",
+        "Gravitational-wave source inference without instrument noise cancellation"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "2107.08174",
+          "url": "https://arxiv.org/abs/2107.08174",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N09-brief",
+          "variant": "brief",
+          "text": "Cancel fluctuations in light sources by combining delayed measurements between spacecraft listening for ripples in space."
+        },
+        {
+          "id": "N09-description",
+          "variant": "description",
+          "text": "How can readings of light exchanged between spacecraft be shifted in time and combined so fluctuations in the light sources disappear while a tiny stretching of space remains detectable?"
+        },
+        {
+          "id": "N09-scenario",
+          "variant": "scenario",
+          "text": "Several spacecraft exchange light beams to detect tiny changes in their separation caused by passing ripples in space. Fluctuations in the light sources swamp the signal. Can combining earlier and later readings cancel those fluctuations?"
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "domain": "astrophysics",
+      "name": "Lensing of unresolved stars in Andromeda",
+      "split": "test",
+      "intent": "Unresolved stellar populations in M31/Andromeda studied through pixel microlensing; Compact halo objects or dark-matter constraints are a target",
+      "required_facets": [
+        "Unresolved stellar populations in M31/Andromeda studied through pixel microlensing",
+        "Compact halo objects or dark-matter constraints are a target"
+      ],
+      "near_misses": [
+        "Resolved Galactic stellar microlensing without the M31 connection",
+        "Strong lensing of distant galaxies",
+        "Ordinary variable stars without lensing interpretation"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "astro-ph/0004254",
+          "url": "https://arxiv.org/abs/astro-ph/0004254",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N10-brief",
+          "variant": "brief",
+          "text": "Use brief brightening of unresolved stars in Andromeda to look for invisible compact objects around the galaxy."
+        },
+        {
+          "id": "N10-description",
+          "variant": "description",
+          "text": "Can short-lived increases in the combined light of stars too crowded to separate in Andromeda reveal invisible compact objects passing in front of them?"
+        },
+        {
+          "id": "N10-scenario",
+          "variant": "scenario",
+          "text": "I cannot separate individual stars in Andromeda in my pictures. Could temporary brightening of small picture regions reveal unseen objects bending the starlight and tell us how much of the galaxy's surrounding unseen mass consists of compact objects?"
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "domain": "quantum_physics",
+      "name": "Nonthermal revivals from special eigenstates",
+      "split": "test",
+      "intent": "Many-body quantum scars or corresponding special embedded nonthermal eigenstates; Revivals or persistent dynamics in constrained interacting atom/spin chains",
+      "required_facets": [
+        "Many-body quantum scars or corresponding special embedded nonthermal eigenstates",
+        "Revivals or persistent dynamics in constrained interacting atom/spin chains"
+      ],
+      "near_misses": [
+        "Single-particle quantum scars only",
+        "Many-body localization explained solely by disorder",
+        "Generic thermalization without the special-state mechanism"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1711.03528",
+          "url": "https://arxiv.org/abs/1711.03528",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N11-brief",
+          "variant": "brief",
+          "text": "Explain repeated returns of an interacting atom chain through a few unusual states inside its otherwise relaxing spectrum."
+        },
+        {
+          "id": "N11-description",
+          "variant": "description",
+          "text": "Why does a chain of interacting excited atoms repeatedly return close to its starting pattern, and can a small set of unusual allowed states explain this?"
+        },
+        {
+          "id": "N11-scenario",
+          "variant": "scenario",
+          "text": "In a chain of excited atoms where neighboring excitations are restricted, the initial pattern keeps reappearing instead of quickly settling down. Can a few unusual states among otherwise ordinary ones explain these repeated returns?"
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "domain": "condensed_matter",
+      "name": "Topologically protected soft mechanical edges",
+      "split": "development",
+      "intent": "Mechanical spring or frame lattices near isostatic/Maxwell constraint balance; Topology accounts for localized floppy or zero-frequency boundary modes",
+      "required_facets": [
+        "Mechanical spring or frame lattices near isostatic/Maxwell constraint balance",
+        "Topology accounts for localized floppy or zero-frequency boundary modes"
+      ],
+      "near_misses": [
+        "Electronic topological insulators without mechanical analogues",
+        "Generic acoustic band gaps without soft boundary modes",
+        "Mechanical flexibility without a topological explanation"
+      ],
+      "seed_papers": [
+        {
+          "arxiv_id": "1308.0554",
+          "url": "https://arxiv.org/abs/1308.0554",
+          "role": "existence anchor, not an exhaustive relevance set or automatic judgment"
+        }
+      ],
+      "queries": [
+        {
+          "id": "N12-brief",
+          "variant": "brief",
+          "text": "Find soft motions along the edge of a spring network caused by its overall arrangement when links just balance possible motions."
+        },
+        {
+          "id": "N12-description",
+          "variant": "description",
+          "text": "Can a network of springs with just enough links to constrain its motions have an edge that moves easily because of the overall pattern of connections, even after small local changes?"
+        },
+        {
+          "id": "N12-scenario",
+          "variant": "scenario",
+          "text": "I connect points with springs so the number of constraints balances the possible motions. One edge can still move almost freely. Could the overall arrangement of the network explain why this motion survives small changes near the edge?"
+        }
+      ]
+    }
+  ],
+  "reference_variant": "brief"
+}

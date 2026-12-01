@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor Reader
+    participant UI as Reader interface
+    participant API as FastAPI
+    participant G as Gemini
+    participant Q as Qdrant
+    Reader->>UI: Search with rewrite enabled
+    UI->>API: Submit original query
+    API-->>UI: Original rankings and run ID
+    UI->>API: Request rewrite by run ID
+    opt Eligible run and cache miss
+        API->>G: Send original query
+        G-->>API: Rewrite or provider error
+    end
+    alt Valid changed rewrite
+        API->>Q: Search with rewritten vector
+        Q-->>API: Dense candidates
+        Note over API: Fuse with original BM25S candidates
+        API-->>UI: Assisted ranking and rewrite
+    else Skipped, unchanged or failed
+        API-->>UI: Original results remain visible
+    end

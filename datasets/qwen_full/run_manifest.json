@@ -1,0 +1,30 @@
+{
+  "settings": {
+    "schema_version": 1,
+    "preparation_version": 1,
+    "source_sha256": "b7a2b3abd8fd6b3789307419f778741017d16f570ae44125e825e401f2eb9dab",
+    "source_rows": 3215335,
+    "full_canonical_papers": 3215242,
+    "excluded_papers": 646042,
+    "excluded_ordered_ids_sha256": "e499ffd6837bc33c61e9b74fdfdd01711c1787c377780efebfdb94db628984bd",
+    "canonical_papers": 2569200,
+    "ordered_ids_sha256": "a4670dfbd9438df3913d57ad6ab59c68219afaff70a090e2e65969085df2078c",
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "max_length": 1024,
+    "embedding_dim": 1024,
+    "chunk_size": 10000,
+    "query_instruction": "Given a research question, retrieve scientific papers that address the question.",
+    "selection": "all canonical papers minus exact verified existing Qwen subset",
+    "excluded_run_fingerprint": "163b8023597fb3d1c5c300de4c514a19908e8c8242d544caa35ece4aee4dfbf0",
+    "deduplication": "final source occurrence; ordered by canonical source_position",
+    "document_format": "Title: {normalized_title}\nAbstract: {normalized_abstract}",
+    "pooling": "last non-padding token",
+    "normalization": "L2 in float32",
+    "inference_dtype": "float16",
+    "save_dtype": "float16",
+    "attention": "sdpa",
+    "query_format": "Instruct: {instruction}\nQuery:{original_query}"
+  },
+  "run_fingerprint": "9c352dbb2de55c8d4558fbc53a84d4901cff4fb2e5d035dbedf3e5dc4b28c782"
+}

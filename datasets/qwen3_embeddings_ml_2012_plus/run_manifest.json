@@ -1,0 +1,34 @@
+{
+  "settings": {
+    "schema_version": 1,
+    "preparation_version": 1,
+    "source_sha256": "b7a2b3abd8fd6b3789307419f778741017d16f570ae44125e825e401f2eb9dab",
+    "source_rows": 3215335,
+    "canonical_papers": 646042,
+    "ordered_ids_sha256": "e499ffd6837bc33c61e9b74fdfdd01711c1787c377780efebfdb94db628984bd",
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "categories": [
+      "cs.CV",
+      "cs.LG",
+      "cs.CL",
+      "cs.AI",
+      "cs.NE",
+      "cs.RO"
+    ],
+    "first_submission_year_min": 2012,
+    "deduplication": "final source occurrence; ordered by canonical source_position",
+    "document_format": "Title: {normalized_title}\nAbstract: {normalized_abstract}",
+    "max_length": 1024,
+    "embedding_dim": 1024,
+    "pooling": "last non-padding token",
+    "normalization": "L2 in float32",
+    "inference_dtype": "float16",
+    "save_dtype": "float16",
+    "attention": "sdpa",
+    "chunk_size": 10000,
+    "query_instruction": "Given a research question, retrieve scientific papers that address the question.",
+    "query_format": "Instruct: {instruction}\nQuery:{original_query}"
+  },
+  "run_fingerprint": "163b8023597fb3d1c5c300de4c514a19908e8c8242d544caa35ece4aee4dfbf0"
+}

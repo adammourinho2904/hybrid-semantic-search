@@ -1,0 +1,32 @@
+erDiagram
+    QUERY ||--o{ RUN : records
+    QUERY ||--o{ JUDGMENT : receives
+    RUN ||--o{ RANKED_PAPER : includes
+    PAPER ||--o{ RANKED_PAPER : identifies
+    PAPER ||--o{ JUDGMENT : is_assessed
+    QUERY {
+        string id PK
+        string text
+        string intent
+    }
+    RUN {
+        string id PK
+        string query_id FK
+        json data
+    }
+    RANKED_PAPER {
+        string method
+        int position
+        string doc_id
+        float score
+    }
+    PAPER {
+        string doc_id PK
+        string title
+        string abstract
+    }
+    JUDGMENT {
+        string query_id PK
+        string doc_id PK
+        int grade
+    }

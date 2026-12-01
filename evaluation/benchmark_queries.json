@@ -1,0 +1,126 @@
+[
+  {
+    "id": "V01",
+    "type": "vague",
+    "query": "how can a model forget something it learned?",
+    "intent": "Methods deliberately removing selected data or knowledge influence from trained models. Ordinary catastrophic forgetting without targeted removal is background only."
+  },
+  {
+    "id": "V02",
+    "type": "vague",
+    "query": "learning from very little data",
+    "intent": "Methods enabling useful learning with few labeled examples: few-shot, meta-learning, transfer learning or directly relevant semi-supervised methods."
+  },
+  {
+    "id": "V03",
+    "type": "vague",
+    "query": "making AI explain its decisions",
+    "intent": "Methods explaining model predictions or decisions: interpretable models, attribution, counterfactual explanations and explanation evaluation."
+  },
+  {
+    "id": "V04",
+    "type": "vague",
+    "query": "finding things that don\u2019t look normal",
+    "intent": "Detection of anomalous, novel or out-of-distribution observations. Multiple application domains are acceptable; ordinary image denoising is not anomaly detection."
+  },
+  {
+    "id": "V05",
+    "type": "vague",
+    "query": "getting robots to learn by watching",
+    "intent": "Robot learning from human demonstrations or observation: imitation learning, behavior cloning, inverse reinforcement learning and visual demonstrations."
+  },
+  {
+    "id": "V06",
+    "type": "vague",
+    "query": "making language models more reliable",
+    "intent": "Improving or evaluating language-model factuality, hallucinations, calibration, verification, robustness or external grounding. Different reliability interpretations are valid."
+  },
+  {
+    "id": "V07",
+    "type": "vague",
+    "query": "learning across hospitals without sharing patient records",
+    "intent": "Collaborative healthcare model training without centralizing raw patient data: federated learning, privacy-preserving distributed learning and secure aggregation."
+  },
+  {
+    "id": "V08",
+    "type": "vague",
+    "query": "answering questions using information outside a model",
+    "intent": "Question answering using external documents, retrieval, external memory or tools. Standalone closed-book generation is insufficient."
+  },
+  {
+    "id": "V09",
+    "type": "vague",
+    "query": "understanding how galaxies form",
+    "intent": "Galaxy formation and evolution: cosmological simulations, gas accretion, star formation, stellar or black-hole feedback."
+  },
+  {
+    "id": "V10",
+    "type": "vague",
+    "query": "finding planets around other stars",
+    "intent": "Detection or confirmation of extrasolar planets via transit, radial velocity, imaging, microlensing or related observations."
+  },
+  {
+    "id": "V11",
+    "type": "vague",
+    "query": "predicting systems that behave chaotically",
+    "intent": "Forecasting chaotic dynamical systems: nonlinear prediction, reservoir computing, data assimilation or comparable forecasting methods. Describing chaos without prediction is background."
+  },
+  {
+    "id": "V12",
+    "type": "vague",
+    "query": "understanding how proteins fold",
+    "intent": "Protein folding pathways, dynamics, energy landscapes, or structure prediction that directly informs folding. Merely mentioning a protein is insufficient."
+  },
+  {
+    "id": "T01",
+    "type": "technical",
+    "query": "machine unlearning",
+    "intent": "Methods deliberately removing selected data or knowledge influence from trained models. Ordinary catastrophic forgetting without targeted removal is background only."
+  },
+  {
+    "id": "T02",
+    "type": "technical",
+    "query": "federated learning differential privacy",
+    "intent": "Methods combining federated training with differential privacy; healthcare application is not required."
+  },
+  {
+    "id": "T03",
+    "type": "technical",
+    "query": "retrieval augmented generation",
+    "intent": "Question answering using external documents, retrieval, external memory or tools. Standalone closed-book generation is insufficient."
+  },
+  {
+    "id": "T04",
+    "type": "technical",
+    "query": "exoplanet detection transit method",
+    "intent": "Methods, observations or validation for detecting exoplanets with transit photometry; other detection techniques alone are background."
+  },
+  {
+    "id": "K01",
+    "type": "known_paper",
+    "query": "Attention Is All You Need",
+    "intent": "Find the original named paper.",
+    "target_id": "1706.03762"
+  },
+  {
+    "id": "K02",
+    "type": "known_paper",
+    "query": "attention is all you need vaswani",
+    "intent": "Find the original named paper.",
+    "target_id": "1706.03762"
+  },
+  {
+    "id": "K03",
+    "type": "known_paper",
+    "query": "BERT Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "intent": "Find the original named paper.",
+    "target_id": "1810.04805"
+  },
+  {
+    "id": "K04",
+    "type": "known_paper",
+    "query": "Deep Residual Learning for Image Recognition",
+    "intent": "Find the original named paper.",
+    "target_id": "1512.03385"
+  }
+]

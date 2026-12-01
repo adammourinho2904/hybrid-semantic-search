@@ -1,0 +1,9 @@
+flowchart TB
+    Snapshot["arXiv metadata snapshot"] --> Rows["Source rows<br/>3,215,335"]
+    Rows --> Sparse["Build BM25S scores and<br/>source-position ID map"]
+    Rows --> Canonical["Retain final occurrence per ID<br/>3,215,242 canonical papers"]
+    Canonical --> Meta["Save paper metadata<br/>and build lookup indexes"]
+    Canonical --> Vector["Encode titles and abstracts<br/>with versioned model settings"]
+    Canonical --> Mask["Build sparse eligibility mask"]
+    Vector --> Chunk["Verify embedding chunks<br/>and paper identifiers"]
+    Chunk --> Q["Ingest vectors and filter<br/>payloads into Qdrant"]

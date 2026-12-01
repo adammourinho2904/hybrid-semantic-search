@@ -1,0 +1,5 @@
+# Frozen assessment rubric
+Assess each query separately using its exact wording and full paper title/abstract in the blind pool. Do not consult rankings, modes, scores, anchors, old judgments or results while grading. No keyword heuristics: read each abstract.
+3 = directly addresses the specific requested problem and central constraints/mechanism; 2 = substantially useful relevant solution/evidence but misses a secondary constraint; 1 = related background or adjacent problem, not a substantive answer; 0 = unrelated or fails the core research need.
+Binary relevance threshold >=2; sensitivity >=1 and >=3. Missing evidence must not be invented. Explain each grade in one concrete sentence referring to abstract evidence and query constraint. Include confidence high/medium/low.
+Output JSONL: query_id, paper_label (P1 etc), grade (integer 0..3), rationale, confidence. One row per paper. Queries E and N are assessed against their own wording; they need not receive identical grades. These are provisional AI assessments, not human gold. No winner-targeting. Preserve original export unchanged; assessment outputs live only in evaluation/arxiv_benchmark_assessment_2026/.

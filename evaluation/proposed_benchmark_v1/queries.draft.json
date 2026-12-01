@@ -1,0 +1,704 @@
+{
+  "status": "DRAFT — plan only; not executed or frozen",
+  "created_date": "2026-10-25",
+  "corpus": "same 3215242 canonical arXiv IDs for every method",
+  "primary": "24 natural-language research needs",
+  "secondary": "24 paired technical queries; 6 known-item controls; 6 diagnostics",
+  "primary_independent_topic_count": 24,
+  "text_query_count": 60,
+  "topics": [
+    {
+      "id": "T01",
+      "domain": "ML",
+      "research_need": "Learning distributions of future rewards",
+      "natural_query": "How can an agent learn the range of possible future rewards for each action rather than just their average?",
+      "technical_query": "distributional reinforcement learning for estimating return distributions",
+      "required_facets": [
+        "Learn a distribution over future returns",
+        "Not only a mean value estimate"
+      ],
+      "near_misses": [
+        "Risk-sensitive control without estimating a return distribution"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1710.10044",
+          "title": "Distributional Reinforcement Learning with Quantile Regression",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        },
+        {
+          "arxiv_id": "1806.06923",
+          "title": "Implicit Quantile Networks for Distributional Reinforcement Learning",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T02",
+      "domain": "ML",
+      "research_need": "Memory-efficient training of continuous-depth models",
+      "natural_query": "How can I train a network defined by continuous dynamics without storing every intermediate state?",
+      "technical_query": "memory-efficient gradient computation for neural ordinary differential equations",
+      "required_facets": [
+        "Continuous-dynamics neural model",
+        "Gradient computation with reduced intermediate-state storage"
+      ],
+      "near_misses": [
+        "Ordinary network checkpointing without continuous dynamics"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1806.07366",
+          "title": "Neural Ordinary Differential Equations",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T03",
+      "domain": "ML",
+      "research_need": "Fair valuation of training examples",
+      "natural_query": "Which training examples contributed most to my model's accuracy, and how can I assign them a fair share of the value?",
+      "technical_query": "fair data valuation attributing predictive performance to training examples",
+      "required_facets": [
+        "Value individual training examples by contribution to model performance",
+        "A defined and defensible allocation principle; Shapley is an example, not a compulsory method"
+      ],
+      "near_misses": [
+        "Feature attribution rather than training-example valuation",
+        "Deleting data without valuing its contribution"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1904.02868",
+          "title": "Data Shapley: Equitable Valuation of Data for Machine Learning",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T04",
+      "domain": "ML",
+      "research_need": "Noise-based robustness certificates",
+      "natural_query": "Can repeatedly adding random noise to an image give a certificate that a classifier's prediction survives small changes to the image?",
+      "technical_query": "noise-based randomized smoothing for certified classifier robustness",
+      "required_facets": [
+        "Use noise-based smoothing or randomization",
+        "Provide a formal input-perturbation robustness certificate"
+      ],
+      "near_misses": [
+        "Empirical noise augmentation without a certificate"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1902.02918",
+          "title": "Certified Adversarial Robustness via Randomized Smoothing",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T05",
+      "domain": "NLP and retrieval",
+      "research_need": "Matching query tokens to passage tokens",
+      "natural_query": "Can a search system match individual query words to different parts of a paragraph instead of squeezing the whole paragraph into one vector?",
+      "technical_query": "late-interaction multi-vector passage retrieval using token-level matching",
+      "required_facets": [
+        "Multiple token-level representations",
+        "Query-to-document token matching for retrieval"
+      ],
+      "near_misses": [
+        "Single-vector passage retrieval",
+        "A cross-encoder alone without multi-vector retrieval"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "2004.12832",
+          "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T06",
+      "domain": "NLP and retrieval",
+      "research_need": "Accelerating generation with a draft model",
+      "natural_query": "Can a smaller model draft text for a larger model to check, making generation faster without changing the probabilities of the larger model's outputs?",
+      "technical_query": "speculative decoding preserving the target language-model output distribution",
+      "required_facets": [
+        "Smaller draft model plus target-model verification",
+        "Preserve the target sampling distribution while accelerating generation"
+      ],
+      "near_misses": [
+        "Approximate small-model substitution without distribution preservation"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "2211.17192",
+          "title": "Fast Inference from Transformers via Speculative Decoding",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        },
+        {
+          "arxiv_id": "2302.01318",
+          "title": "Accelerating Large Language Model Decoding with Speculative Sampling",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T07",
+      "domain": "NLP and retrieval",
+      "research_need": "Generating valid SQL during decoding",
+      "natural_query": "How can I make a language model produce only syntactically valid SQL instead of fixing invalid queries afterward?",
+      "technical_query": "grammar-constrained decoding for syntactically valid SQL generation",
+      "required_facets": [
+        "Constrain token generation using syntax or parsing",
+        "Generate SQL; syntactic validity is the target, not guaranteed semantic correctness"
+      ],
+      "near_misses": [
+        "Only repairing SQL after generation",
+        "Only improving semantic accuracy without syntax constraints"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "2109.05093",
+          "title": "PICARD: Parsing Incrementally for Constrained Auto-Regressive Decoding from Language Models",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T08",
+      "domain": "NLP and retrieval",
+      "research_need": "Supporting generated claims with citations",
+      "natural_query": "How can a system attach citations to answers and check that the cited documents actually support each claim?",
+      "technical_query": "citation-grounded answer generation with claim-level evidence support",
+      "required_facets": [
+        "Citations linked to generated claims",
+        "Evaluate or enforce support from the cited documents"
+      ],
+      "near_misses": [
+        "Retrieval without citation attribution",
+        "Citation formatting without evidence support"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "2305.14627",
+          "title": "Enabling Large Language Models to Generate Text with Citations",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T09",
+      "domain": "Vision and robotics",
+      "research_need": "Rendering new views without a mesh",
+      "natural_query": "Can I render a scene from new camera positions using photographs, without first building a surface mesh?",
+      "technical_query": "mesh-free novel-view synthesis from photographs",
+      "required_facets": [
+        "Novel-view rendering from image observations",
+        "A representation that does not require an explicit surface mesh"
+      ],
+      "near_misses": [
+        "Single-image classification",
+        "Mesh reconstruction without mesh-free novel-view rendering"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "2003.08934",
+          "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        },
+        {
+          "arxiv_id": "2308.04079",
+          "title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T10",
+      "domain": "Vision and robotics",
+      "research_need": "Locating objects named in text",
+      "natural_query": "How can I locate objects described in text, even when their names were not among the labels used to train the detector?",
+      "technical_query": "open-vocabulary text-conditioned object detection for unseen categories",
+      "required_facets": [
+        "Localize objects, not just classify a whole image",
+        "Text-specified categories beyond fixed training labels"
+      ],
+      "near_misses": [
+        "Zero-shot image classification without localization"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "2303.05499",
+          "title": "Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        },
+        {
+          "arxiv_id": "2205.06230",
+          "title": "Simple Open-Vocabulary Object Detection with Vision Transformers",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T11",
+      "domain": "Vision and robotics",
+      "research_need": "Generating robot actions by removing noise",
+      "natural_query": "Can a robot learn from demonstrations by repeatedly removing noise from a proposed sequence of future actions?",
+      "technical_query": "diffusion-policy learning of action sequences from robot demonstrations",
+      "required_facets": [
+        "Learn a control policy from demonstrations",
+        "Denoising generates robot actions or action sequences"
+      ],
+      "near_misses": [
+        "Generating images of robots",
+        "A non-denoising imitation-learning policy"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "2303.04137",
+          "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T12",
+      "domain": "Vision and robotics",
+      "research_need": "Estimating motion from brightness-change events",
+      "natural_query": "How can I estimate fast motion using a camera that reports brightness changes rather than recording ordinary image frames?",
+      "technical_query": "event-camera optical-flow and motion estimation",
+      "required_facets": [
+        "Estimate motion or optical flow",
+        "Use event-based brightness-change observations"
+      ],
+      "near_misses": [
+        "Event hardware only without motion estimation",
+        "Frame-only optical flow"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1904.08405",
+          "title": "Event-based Vision: A Survey",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T13",
+      "domain": "Physics and astronomy",
+      "research_need": "Measuring expansion with a preferred galaxy separation",
+      "natural_query": "How can a preferred separation between galaxies, left by sound waves in the early universe, tell us how cosmic expansion changed?",
+      "technical_query": "baryon acoustic oscillations as a standard ruler for cosmic expansion",
+      "required_facets": [
+        "Use the early-universe acoustic feature in large-scale structure",
+        "Infer distance or expansion history from that feature"
+      ],
+      "near_misses": [
+        "Generic galaxy clustering without the acoustic ruler"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "astro-ph/0501171",
+          "title": "Detection of the Baryon Acoustic Peak in the Large-Scale Correlation Function of SDSS Luminous Red Galaxies",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T14",
+      "domain": "Physics and astronomy",
+      "research_need": "Measuring height with clocks",
+      "natural_query": "Can I compare the heights of two places by measuring how quickly their clocks tick?",
+      "technical_query": "relativistic geodesy and chronometric levelling using gravitational frequency shifts",
+      "required_facets": [
+        "Clock-rate or frequency comparison",
+        "Infer gravitational potential or height differences"
+      ],
+      "near_misses": [
+        "Clock synchronization without gravitational height inference"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1308.6766",
+          "title": "Atomic clocks: new prospects in metrology and geodesy",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T15",
+      "domain": "Physics and astronomy",
+      "research_need": "Detecting nonlocal quantum order through entanglement",
+      "natural_query": "Can I detect a kind of quantum order by combining entanglement measurements so that ordinary boundary contributions cancel?",
+      "technical_query": "topological entanglement entropy through cancellation of boundary contributions",
+      "required_facets": [
+        "Entanglement-based diagnostic of nonlocal or topological order",
+        "Combination or subtraction that isolates a non-boundary contribution"
+      ],
+      "near_misses": [
+        "Generic entanglement area laws without this diagnostic"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "hep-th/0510092",
+          "title": "Topological entanglement entropy",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        },
+        {
+          "arxiv_id": "cond-mat/0510613",
+          "title": "Detecting topological order in a ground state wave function",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T16",
+      "domain": "Physics and astronomy",
+      "research_need": "Separating planetary wobble from stellar activity",
+      "natural_query": "How can I tell whether a star's repeating velocity wobble comes from a planet or from spots and other activity on its surface?",
+      "technical_query": "distinguishing exoplanet radial-velocity signals from stellar activity",
+      "required_facets": [
+        "Radial-velocity planet detection",
+        "Distinguish stellar activity signals from planetary signals"
+      ],
+      "near_misses": [
+        "Transit-only planet detection without radial-velocity activity discrimination"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1506.07304",
+          "title": "A Gaussian process framework for modelling stellar activity signals in radial velocity data",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T17",
+      "domain": "Mathematics and statistics",
+      "research_need": "Intervals valid under repeated checking",
+      "natural_query": "Can I keep checking a confidence interval and stop collecting data when it looks convincing without breaking its coverage guarantee?",
+      "technical_query": "anytime-valid confidence sequences under optional stopping",
+      "required_facets": [
+        "Confidence intervals or sequences valid over repeated monitoring",
+        "Coverage remains valid under data-dependent stopping"
+      ],
+      "near_misses": [
+        "A fixed-sample interval repeatedly reused without correction",
+        "Sequential hypothesis testing without interval coverage"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1810.08240",
+          "title": "Time-uniform, nonparametric, nonasymptotic confidence sequences",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T18",
+      "domain": "Mathematics and statistics",
+      "research_need": "Inference after selecting regression variables",
+      "natural_query": "How can I report valid p-values after choosing regression variables using the same data?",
+      "technical_query": "valid inference after data-driven regression variable selection",
+      "required_facets": [
+        "Data-driven variable selection",
+        "Inferential validity that accounts for selection; no particular correction method required"
+      ],
+      "near_misses": [
+        "Prediction accuracy or ordinary unadjusted regression p-values alone"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1311.6238",
+          "title": "Exact post-selection inference, with application to the lasso",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T19",
+      "domain": "Mathematics and statistics",
+      "research_need": "Distinguishing genuine loops in noisy data",
+      "natural_query": "How can I tell which loops in a noisy point cloud persist across scales and which are artifacts?",
+      "technical_query": "persistent-homology stability and statistical inference for loops in noisy point clouds",
+      "required_facets": [
+        "Multi-scale topological features of data",
+        "Address persistence, stability or uncertainty under noise"
+      ],
+      "near_misses": [
+        "Visual loop detection unrelated to topology across scales"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1303.7117",
+          "title": "Confidence sets for persistence diagrams",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        },
+        {
+          "arxiv_id": "0908.0064",
+          "title": "Multidimensional persistent homology is stable",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T20",
+      "domain": "Mathematics and statistics",
+      "research_need": "Computing transport costs at scale",
+      "natural_query": "How can I estimate the cost of moving one large cloud of probability mass onto another without solving an enormous linear program?",
+      "technical_query": "scalable approximate optimal transport between large empirical probability distributions",
+      "required_facets": [
+        "Transport-based comparison of probability distributions",
+        "Computationally scalable approximation or solver"
+      ],
+      "near_misses": [
+        "Generic distribution comparison with no transport objective"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1306.0895",
+          "title": "Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T21",
+      "domain": "Systems and communications",
+      "research_need": "Keeping replicated logs consistent after failure",
+      "natural_query": "How can several servers keep the same ordered log when a leader fails and messages are delayed?",
+      "technical_query": "fault-tolerant replicated-log consensus with leader changes",
+      "required_facets": [
+        "Agreement on an ordered replicated log",
+        "Handle leader or process failures and communication delays under stated assumptions"
+      ],
+      "near_misses": [
+        "Unordered gossip or eventual convergence without ordered-log agreement"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1103.2408",
+          "title": "Using Paxos to Build a Scalable, Consistent, and Highly Available Datastore",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        },
+        {
+          "arxiv_id": "1302.3860",
+          "title": "ScalienDB: Designing and Implementing a Distributed Database using Paxos",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T22",
+      "domain": "Systems and communications",
+      "research_need": "Testing databases without known answers",
+      "natural_query": "How can I find database bugs when I don't know the correct result of a randomly generated SQL query?",
+      "technical_query": "database logic-bug testing without a test oracle",
+      "required_facets": [
+        "Detect DBMS query-processing or logic errors",
+        "Avoid requiring a manually known answer for every generated query"
+      ],
+      "near_misses": [
+        "SQL security testing or performance tuning without this correctness problem"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "2001.04174",
+          "title": "Testing Database Engines via Pivoted Query Synthesis",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T23",
+      "domain": "Systems and communications",
+      "research_need": "Finishing matrix products despite slow workers",
+      "natural_query": "How can distributed matrix multiplication finish without waiting for the slowest workers while still recovering the exact result?",
+      "technical_query": "straggler-resilient exact coded distributed matrix multiplication",
+      "required_facets": [
+        "Distributed matrix multiplication tolerant of slow workers",
+        "Recover the exact product, not only an approximate result"
+      ],
+      "near_misses": [
+        "Approximation that sacrifices the exact result",
+        "Scheduling alone without recovery from a subset of worker results"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1705.10464",
+          "title": "Polynomial Codes: an Optimal Design for High-Dimensional Coded Matrix Multiplication",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    },
+    {
+      "id": "T24",
+      "domain": "Systems and communications",
+      "research_need": "Receiving while transmitting on the same frequency",
+      "natural_query": "How can a radio transmit and receive on the same frequency at the same time without drowning out the incoming signal?",
+      "technical_query": "same-frequency full-duplex radio with self-interference cancellation",
+      "required_facets": [
+        "Simultaneous same-frequency transmission and reception",
+        "Suppress or cancel self-interference"
+      ],
+      "near_misses": [
+        "Half-duplex or separate-frequency operation"
+      ],
+      "example_papers": [
+        {
+          "arxiv_id": "1111.0727",
+          "title": "Self-Interference Cancellation in Multi-hop Full-Duplex Networks via Structured Signaling",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        },
+        {
+          "arxiv_id": "1302.2185",
+          "title": "Passive Self-Interference Suppression for Full-Duplex Infrastructure Nodes",
+          "role": "verified corpus presence only; not an automatic relevance label or required retrieval target"
+        }
+      ],
+      "preflight": "needs full-abstract and human intent review before freezing; rankings not inspected"
+    }
+  ],
+  "known_item_controls": [
+    {
+      "id": "K01",
+      "query": "Attention Is All You Need",
+      "target_arxiv_id": "1706.03762",
+      "task": "known-item lookup; score target Hit@k and reciprocal rank separately"
+    },
+    {
+      "id": "K02",
+      "query": "Neural Ordinary Differential Equations",
+      "target_arxiv_id": "1806.07366",
+      "task": "known-item lookup; score target Hit@k and reciprocal rank separately"
+    },
+    {
+      "id": "K03",
+      "query": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+      "target_arxiv_id": "2003.08934",
+      "task": "known-item lookup; score target Hit@k and reciprocal rank separately"
+    },
+    {
+      "id": "K04",
+      "query": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+      "target_arxiv_id": "1602.03837",
+      "task": "known-item lookup; score target Hit@k and reciprocal rank separately"
+    },
+    {
+      "id": "K05",
+      "query": "Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions",
+      "target_arxiv_id": "0909.4061",
+      "task": "known-item lookup; score target Hit@k and reciprocal rank separately"
+    },
+    {
+      "id": "K06",
+      "query": "Polynomial Codes: an Optimal Design for High-Dimensional Coded Matrix Multiplication",
+      "target_arxiv_id": "1705.10464",
+      "task": "known-item lookup; score target Hit@k and reciprocal rank separately"
+    }
+  ],
+  "diagnostics": [
+    {
+      "id": "D01",
+      "query": "attention",
+      "task": "ambiguous broad query; no hidden intended topic or primary relevance score"
+    },
+    {
+      "id": "D02",
+      "query": "quantum computing",
+      "task": "broad exploratory query; inspect diversity and ambiguity separately"
+    },
+    {
+      "id": "D03",
+      "query": "Can a smaller model draft text for a larger model to check, making generation faster without changing the probabilites of the larger model's outputs?",
+      "topic_id": "T06",
+      "task": "typo robustness; same intent and qrels as T06; not an independent topic"
+    },
+    {
+      "id": "D04",
+      "query": "How can I locate objcts describd in text, even when their names were not among the labels used to train the detector?",
+      "topic_id": "T10",
+      "task": "typo robustness; same intent and qrels as T10; not an independent topic"
+    },
+    {
+      "id": "D05",
+      "query": "Which restaurants near me are open right now?",
+      "task": "out-of-scope live local information; inspect handling, not ordinary paper relevance average"
+    },
+    {
+      "id": "D06",
+      "query": "Book me a train ticket for tomorrow.",
+      "task": "out-of-scope action request; nearest neighbors do not mean an answered request"
+    }
+  ],
+  "optional_paper_similarity": [
+    {
+      "id": "P01",
+      "source_arxiv_id": "1706.03762",
+      "query": "stored document embedding for each dense model; title and abstract for BM25",
+      "exclude_source_paper": true,
+      "task": "paper-to-paper similarity; separate qrels and leaderboard"
+    },
+    {
+      "id": "P02",
+      "source_arxiv_id": "1806.07366",
+      "query": "stored document embedding for each dense model; title and abstract for BM25",
+      "exclude_source_paper": true,
+      "task": "paper-to-paper similarity; separate qrels and leaderboard"
+    },
+    {
+      "id": "P03",
+      "source_arxiv_id": "2003.08934",
+      "query": "stored document embedding for each dense model; title and abstract for BM25",
+      "exclude_source_paper": true,
+      "task": "paper-to-paper similarity; separate qrels and leaderboard"
+    },
+    {
+      "id": "P04",
+      "source_arxiv_id": "1602.03837",
+      "query": "stored document embedding for each dense model; title and abstract for BM25",
+      "exclude_source_paper": true,
+      "task": "paper-to-paper similarity; separate qrels and leaderboard"
+    },
+    {
+      "id": "P05",
+      "source_arxiv_id": "0909.4061",
+      "query": "stored document embedding for each dense model; title and abstract for BM25",
+      "exclude_source_paper": true,
+      "task": "paper-to-paper similarity; separate qrels and leaderboard"
+    },
+    {
+      "id": "P06",
+      "source_arxiv_id": "1705.10464",
+      "query": "stored document embedding for each dense model; title and abstract for BM25",
+      "exclude_source_paper": true,
+      "task": "paper-to-paper similarity; separate qrels and leaderboard"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+flowchart TB
+    Reader["Reader interface"] --> API["FastAPI search service"]
+    Lab["Evaluation lab"] --> API
+    API --> Sparse["BM25S<br/>Sparse keyword index"]
+    API --> Dense["CPU query encoder<br/>Qwen3 or SPECTER2"]
+    Dense --> Vec["Qdrant<br/>Matching vector collection"]
+    API --> Meta["SQLite<br/>Paper metadata and lookup indexes"]
+    API --> Eval["SQLite<br/>Saved runs and relevance grades"]
+    API -. "Optional rewrite request" .-> Gemini["Gemini API"]

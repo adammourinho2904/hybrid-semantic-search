@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hybrid Semantic Search for Scientific Literature Discovery | Evaluation Lab</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><a class="brand" href="/"><span class="brand-icon">a<span>↗</span></span><strong>Hybrid Semantic Search for Scientific Literature Discovery</strong></a><div class="header-right"><span class="local">LOCAL WORKSPACE</span><span id="health" class="badge">Connecting…</span></div></header>
+<div class="layout"><aside>
+<div class="eyebrow">EXPERIMENT SETTINGS</div>
+<label for="denseModel">Dense model</label><select id="denseModel"><option value="qwen3" selected>Qwen3 · 0.6B</option><option value="specter2">SPECTER2</option></select><small>Queries run locally on CPU. Switching models loads the selected encoder on the first search.</small>
+<label for="corpus">Search corpus</label><select id="corpus"><option value="all" selected>All arXiv</option><option value="ml_2012_plus">ML subset · 2012+</option></select><small>Qwen and SPECTER2 support all arXiv. Choose the ML subset for matched comparisons with earlier evaluations: cs.CV, cs.LG, cs.CL, cs.AI, cs.NE, cs.RO; first submitted in 2012 or later. All three methods use the selected corpus.</small>
+<label for="topK">Results per method</label><select id="topK"><option>5</option><option selected>10</option><option>20</option><option>30</option></select>
+<label for="candidates">Candidates per retriever</label><select id="candidates"><option>50</option><option selected>100</option><option>200</option><option>500</option></select>
+<details class="tuning"><summary>Fusion & search controls</summary>
+<label for="rrfK">RRF constant</label><input id="rrfK" type="number" value="60" min="1" max="1000">
+<div class="twocol"><div><label for="bmWeight">Keyword weight</label><input id="bmWeight" type="number" value="1" min="0" max="10" step="0.25"></div><div><label for="denseWeight">Semantic weight</label><input id="denseWeight" type="number" value="1" min="0" max="10" step="0.25"></div></div>
+<label for="ef">HNSW search ef</label><input id="ef" type="number" value="128" min="32" max="2048">
+<label class="check"><input id="exact" type="checkbox"> Exact vector search</label><small>Exact search is slower and bypasses the approximate index.</small>
+</details>
+<div class="sidebar-divider"></div><div class="sidebar-heading"><span class="eyebrow">SAVED RUNS</span><button class="text-button" id="refreshHistory" aria-label="Refresh saved runs">↻</button></div><div id="history" class="history"><p class="muted">Your searches will appear here.</p></div>
+<div class="exports"><button id="summaryButton" class="summary-button">Benchmark summary</button><a href="/api/metrics.csv">↓ Metrics CSV</a><a href="/api/export">↓ Runs & judgments JSON</a></div>
+<div class="sidebar-foot">Stored on this computer.<br>BM25S + Qwen3 / SPECTER2 + Qdrant.</div>
+</aside>
+<main>
+<div class="eyebrow">SCIENTIFIC LITERATURE · RETRIEVAL EVALUATION</div><h1>Find papers. <span>Measure relevance.</span></h1><p class="intro">Compare keyword, semantic, and hybrid search. Judge the papers, then see what improves.</p>
+<form id="searchForm"><div class="query-box"><label class="sr-only" for="query">Research query</label><textarea id="query" rows="2" maxlength="2000" placeholder="What are you researching?" required></textarea><button id="searchButton" type="submit">Compare methods <span>↗</span></button></div><details class="intent"><summary>Define what a useful result should cover <span>(optional)</span></summary><label class="sr-only" for="intent">Relevance criteria</label><textarea id="intent" rows="2" maxlength="4000" placeholder="Describe the research need before you judge results. This is saved with the query."></textarea></details></form>
+<div class="examples"><span>TRY A QUERY</span><button data-query="training a model to answer questions using external documents">Retrieval-augmented generation</button><button data-query="federated learning differential privacy">Federated learning</button><button data-query="graph neural networks for molecular property prediction">Molecular graphs</button></div>
+<div id="notice" class="notice" role="status"></div>
+<div class="status-grid"><div><span class="status-dot blue"></span><span>Keyword index</span><strong id="bmStatus">Loading…</strong></div><div><span class="status-dot violet"></span><span>Semantic corpus</span><strong id="denseStatus">Connecting…</strong></div><div><span class="status-dot green"></span><span id="encoderLabel">Query encoder</span><strong id="encoderStatus">Preparing…</strong></div></div>
+<section id="summaryPanel" hidden></section>
+<section id="emptyState" class="empty-state"><div class="empty-symbol">⌕</div><h2>One query, three perspectives.</h2><p>Choose Qwen3 or SPECTER2, compare results with BM25, and judge relevance.</p><div class="method-pills"><span class="pill blue">BM25S · keyword</span><span class="pill violet">Qwen3 / SPECTER2 · semantic</span><span class="pill green">RRF · hybrid</span></div><div class="howto"><span><b>01</b> Search the same corpus</span><span><b>02</b> Grade pooled papers</span><span><b>03</b> Compare quality & latency</span></div></section>
+<section id="runSection" hidden><div class="section-title"><div><span class="eyebrow">CURRENT EXPERIMENT</span><h2 id="runTitle"></h2></div><span id="runDate" class="muted"></span></div>
+<p id="runConfiguration" class="muted"></p><div id="intentDisplay" class="intent-display" hidden></div>
+<div id="metricsPanel"></div>
+<div class="results-toolbar"><div class="tabs" role="tablist"><button id="judgeTab" role="tab" aria-selected="true" class="active">Judge pooled papers</button><button id="compareTab" role="tab" aria-selected="false">Compare rankings</button></div><div id="judgmentCount" class="muted"></div></div>
+<div id="judgePanel"><div class="pool-note"><strong>Blind judging</strong><span>Papers are shuffled and retrieval methods are hidden. Grades apply to this query across all runs.</span><label class="check"><input id="unjudgedOnly" type="checkbox"> Unjudged only</label></div><div class="grade-legend"><span><b>0</b> Irrelevant</span><span><b>1</b> Background</span><span><b>2</b> Useful</span><span><b>3</b> Direct answer</span></div><div id="pool" class="pool-grid"></div></div>
+<div id="comparePanel" hidden><div class="comparison-note">Scores use different scales across methods. Compare ranks and relevance grades.</div><div id="comparison" class="comparison-grid"></div></div>
+</section>
+<footer>Evaluation against your judgments. Pooled recall covers known relevant papers, not every relevant paper in arXiv.</footer>
+</main></div><script src="/static/app.js"></script></body></html>

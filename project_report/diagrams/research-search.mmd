@@ -1,0 +1,13 @@
+flowchart TB
+    Input["Research query, model and filters"] --> Valid["Validate input and resolve eligibility"]
+    Valid --> BM["BM25S tokenization<br/>and sparse retrieval"]
+    Valid --> Dense["Encode query<br/>and search Qdrant"]
+    Valid --> Lookup["Look up exact title<br/>and author matches"]
+    BM --> RRF["Combine sparse and dense ranks<br/>using reciprocal rank fusion"]
+    Dense --> RRF
+    RRF --> Order["Apply requested ordering<br/>or optional hybrid recency boost"]
+    BM --> Order
+    Dense --> Order
+    Order --> Result["Hydrate visible papers<br/>and return three ranked lists"]
+    Lookup --> Result
+    Result --> UI["Display rankings and<br/>separate lookup matches"]

@@ -1,0 +1,242 @@
+[
+  {
+    "query_id": "G01E",
+    "group_id": "G01",
+    "variant": "expert",
+    "query_text": "graph neural network over-squashing bottleneck for long-range message passing",
+    "expected_research_problem": "Information bottleneck in graph networks",
+    "anchor_arxiv_id": "2006.05205",
+    "anchor_indexed": true,
+    "anchor_title": "On the Bottleneck of Graph Neural Networks and its Practical   Implications"
+  },
+  {
+    "query_id": "G01N",
+    "group_id": "G01",
+    "variant": "natural",
+    "query_text": "Why does a model that repeatedly exchanges information between connected nodes struggle to use a signal originating many connections away, even when more processing layers are added?",
+    "expected_research_problem": "Information bottleneck in graph networks",
+    "anchor_arxiv_id": "2006.05205",
+    "anchor_indexed": true,
+    "anchor_title": "On the Bottleneck of Graph Neural Networks and its Practical   Implications"
+  },
+  {
+    "query_id": "G02E",
+    "group_id": "G02",
+    "variant": "expert",
+    "query_text": "attention sinks streaming transformer key value cache eviction",
+    "expected_research_problem": "Streaming transformer memory",
+    "anchor_arxiv_id": "2309.17453",
+    "anchor_indexed": true,
+    "anchor_title": "Efficient Streaming Language Models with Attention Sinks"
+  },
+  {
+    "query_id": "G02N",
+    "group_id": "G02",
+    "variant": "natural",
+    "query_text": "I want a chatbot to process a conversation that never ends using fixed memory. Why does retaining a few words from the very beginning help when most older words are discarded?",
+    "expected_research_problem": "Streaming transformer memory",
+    "anchor_arxiv_id": "2309.17453",
+    "anchor_indexed": true,
+    "anchor_title": "Efficient Streaming Language Models with Attention Sinks"
+  },
+  {
+    "query_id": "G03E",
+    "group_id": "G03",
+    "variant": "expert",
+    "query_text": "deep autoregressive cardinality estimation for correlated database columns and range predicates",
+    "expected_research_problem": "Database cardinality estimation",
+    "anchor_arxiv_id": "1905.04278",
+    "anchor_indexed": true,
+    "anchor_title": "Deep Unsupervised Cardinality Estimation"
+  },
+  {
+    "query_id": "G03N",
+    "group_id": "G03",
+    "variant": "natural",
+    "query_text": "My database badly misjudges how many rows will satisfy several filters together because the columns depend on one another. Can a model learn those relationships without needing labeled examples of every possible query?",
+    "expected_research_problem": "Database cardinality estimation",
+    "anchor_arxiv_id": "1905.04278",
+    "anchor_indexed": true,
+    "anchor_title": "Deep Unsupervised Cardinality Estimation"
+  },
+  {
+    "query_id": "G04E",
+    "group_id": "G04",
+    "variant": "expert",
+    "query_text": "conservative Q-learning offline reinforcement learning value overestimation out of distribution actions",
+    "expected_research_problem": "Offline decision making",
+    "anchor_arxiv_id": "2006.04779",
+    "anchor_indexed": true,
+    "anchor_title": "Conservative Q-Learning for Offline Reinforcement Learning"
+  },
+  {
+    "query_id": "G04N",
+    "group_id": "G04",
+    "variant": "natural",
+    "query_text": "I have recordings of decisions made by an older controller, but cannot let a new controller experiment in the real environment. How can it avoid preferring actions that barely appear in the recordings just because their estimated rewards look unrealistically high?",
+    "expected_research_problem": "Offline decision making",
+    "anchor_arxiv_id": "2006.04779",
+    "anchor_indexed": true,
+    "anchor_title": "Conservative Q-Learning for Offline Reinforcement Learning"
+  },
+  {
+    "query_id": "G05E",
+    "group_id": "G05",
+    "variant": "expert",
+    "query_text": "rank one model editing localized factual associations transformer feedforward weights",
+    "expected_research_problem": "Localized factual updates in language models",
+    "anchor_arxiv_id": "2202.05262",
+    "anchor_indexed": true,
+    "anchor_title": "Locating and Editing Factual Associations in GPT"
+  },
+  {
+    "query_id": "G05N",
+    "group_id": "G05",
+    "variant": "natural",
+    "query_text": "A pretrained language model remembers one outdated fact. Can I directly change the small part of its internal computation responsible for that fact without retraining everything or damaging unrelated knowledge?",
+    "expected_research_problem": "Localized factual updates in language models",
+    "anchor_arxiv_id": "2202.05262",
+    "anchor_indexed": true,
+    "anchor_title": "Locating and Editing Factual Associations in GPT"
+  },
+  {
+    "query_id": "G06E",
+    "group_id": "G06",
+    "variant": "expert",
+    "query_text": "adversary resilient learned Bloom filters adaptive false positive attacks",
+    "expected_research_problem": "Adversarial membership checking",
+    "anchor_arxiv_id": "2409.06556",
+    "anchor_indexed": true,
+    "anchor_title": "Adversary Resilient Learned Bloom Filters"
+  },
+  {
+    "query_id": "G06N",
+    "group_id": "G06",
+    "variant": "natural",
+    "query_text": "A service uses a tiny memory-efficient structure to answer whether an item belongs to a stored set. How can it remain trustworthy when an attacker adaptively chooses missing items specifically to trigger false alarms?",
+    "expected_research_problem": "Adversarial membership checking",
+    "anchor_arxiv_id": "2409.06556",
+    "anchor_indexed": true,
+    "anchor_title": "Adversary Resilient Learned Bloom Filters"
+  },
+  {
+    "query_id": "G07E",
+    "group_id": "G07",
+    "variant": "expert",
+    "query_text": "deep leakage from gradients reconstruction of private training data",
+    "expected_research_problem": "Private data reconstruction from training updates",
+    "anchor_arxiv_id": "1906.08935",
+    "anchor_indexed": true,
+    "anchor_title": "Deep Leakage from Gradients"
+  },
+  {
+    "query_id": "G07N",
+    "group_id": "G07",
+    "variant": "natural",
+    "query_text": "Several organizations train a shared neural network by exchanging parameter updates rather than raw examples. Could someone reconstruct private photographs or original text from those exchanged numbers?",
+    "expected_research_problem": "Private data reconstruction from training updates",
+    "anchor_arxiv_id": "1906.08935",
+    "anchor_indexed": true,
+    "anchor_title": "Deep Leakage from Gradients"
+  },
+  {
+    "query_id": "G08E",
+    "group_id": "G08",
+    "variant": "expert",
+    "query_text": "score based diffusion accelerated MRI reconstruction data consistency projection",
+    "expected_research_problem": "Reconstructing medical scans from limited measurements",
+    "anchor_arxiv_id": "2110.05243",
+    "anchor_indexed": true,
+    "anchor_title": "Score-based diffusion models for accelerated MRI"
+  },
+  {
+    "query_id": "G08N",
+    "group_id": "G08",
+    "variant": "natural",
+    "query_text": "A hospital scanner collected only a fraction of the measurements normally needed for a clear image. Can a generative method repeatedly refine the reconstruction while forcing it to agree with the measurements that were actually collected?",
+    "expected_research_problem": "Reconstructing medical scans from limited measurements",
+    "anchor_arxiv_id": "2110.05243",
+    "anchor_indexed": true,
+    "anchor_title": "Score-based diffusion models for accelerated MRI"
+  },
+  {
+    "query_id": "G09E",
+    "group_id": "G09",
+    "variant": "expert",
+    "query_text": "automated digitisation archaeological pottery drawings object detection classification",
+    "expected_research_problem": "Archaeological document digitization",
+    "anchor_arxiv_id": "2412.11574",
+    "anchor_indexed": true,
+    "anchor_title": "PyPotteryLens: An Open-Source Deep Learning Framework for Automated   Digitisation of Archaeological Pottery Documentation"
+  },
+  {
+    "query_id": "G09N",
+    "group_id": "G09",
+    "variant": "natural",
+    "query_text": "I have thousands of old archaeological publications containing hand-drawn outlines of ancient clay vessels. Is there a system that can automatically locate those drawings and convert them into structured searchable records?",
+    "expected_research_problem": "Archaeological document digitization",
+    "anchor_arxiv_id": "2412.11574",
+    "anchor_indexed": true,
+    "anchor_title": "PyPotteryLens: An Open-Source Deep Learning Framework for Automated   Digitisation of Archaeological Pottery Documentation"
+  },
+  {
+    "query_id": "G10E",
+    "group_id": "G10",
+    "variant": "expert",
+    "query_text": "cosmic ray muon radiography hidden void Khufu pyramid",
+    "expected_research_problem": "Imaging ancient structures without excavation",
+    "anchor_arxiv_id": "1711.01576",
+    "anchor_indexed": true,
+    "anchor_title": "Discovery of a big void in Khufu's Pyramid by observation of cosmic-ray   muons"
+  },
+  {
+    "query_id": "G10N",
+    "group_id": "G10",
+    "variant": "natural",
+    "query_text": "Can scientists find previously unknown empty chambers deep inside the Great Pyramid by measuring naturally arriving particles from space, without drilling or opening its walls?",
+    "expected_research_problem": "Imaging ancient structures without excavation",
+    "anchor_arxiv_id": "1711.01576",
+    "anchor_indexed": true,
+    "anchor_title": "Discovery of a big void in Khufu's Pyramid by observation of cosmic-ray   muons"
+  },
+  {
+    "query_id": "G11E",
+    "group_id": "G11",
+    "variant": "expert",
+    "query_text": "seismic monitoring telecom optical fiber network laser interferometry earthquake detection",
+    "expected_research_problem": "Earthquake sensing using communications infrastructure",
+    "anchor_arxiv_id": "2307.06203",
+    "anchor_indexed": true,
+    "anchor_title": "Seismic monitoring using the telecom fiber network"
+  },
+  {
+    "query_id": "G11N",
+    "group_id": "G11",
+    "variant": "natural",
+    "query_text": "Could an ordinary long-distance internet cable serve as an earthquake detector by measuring extremely small physical changes along it, while remaining compatible with normal data traffic?",
+    "expected_research_problem": "Earthquake sensing using communications infrastructure",
+    "anchor_arxiv_id": "2307.06203",
+    "anchor_indexed": true,
+    "anchor_title": "Seismic monitoring using the telecom fiber network"
+  },
+  {
+    "query_id": "G12E",
+    "group_id": "G12",
+    "variant": "expert",
+    "query_text": "unsupervised label shift adaptation changing class priors deployment",
+    "expected_research_problem": "Adapting to changing class frequencies",
+    "anchor_arxiv_id": "2309.01357",
+    "anchor_indexed": true,
+    "anchor_title": "Adapting Classifiers To Changing Class Priors During Deployment"
+  },
+  {
+    "query_id": "G12N",
+    "group_id": "G12",
+    "variant": "natural",
+    "query_text": "A wildlife image classifier was trained on balanced animal categories, but after deployment it mostly sees just a few species. If the appearance of each species stays the same, can it adjust its predictions using only new unlabeled images?",
+    "expected_research_problem": "Adapting to changing class frequencies",
+    "anchor_arxiv_id": "2309.01357",
+    "anchor_indexed": true,
+    "anchor_title": "Adapting Classifiers To Changing Class Priors During Deployment"
+  }
+]

@@ -1,0 +1,258 @@
+{
+  "version": "query-rewrite-pilot-v1",
+  "seed": 20261023,
+  "top_k": 10,
+  "candidates_per_branch": 100,
+  "rrf_k": 60,
+  "topics": [
+    {
+      "id": "R01",
+      "name": "Single-observation image denoising",
+      "original_query": "I have noisy microscope images, only one image of each sample, and no clean reference images. How can I train a model to remove the noise?",
+      "reformulated_query": "Self-supervised image denoising from single noisy observations without clean targets or paired noisy captures.",
+      "required_facets": [
+        "Learn image denoising without clean training targets",
+        "No requirement for repeated independent noisy captures of the same scene"
+      ],
+      "anchors": [
+        {
+          "arxiv_id": "1811.10980",
+          "title": "Noise2Void - Learning Denoising from Single Noisy Images",
+          "abstract": "The field of image denoising is currently dominated by discriminative deep learning methods that are trained on pairs of noisy input and clean target images. Recently it has been shown that such methods can also be trained without clean targets. Instead, independent pairs of noisy images can be used, in an approach known as Noise2Noise (N2N). Here, we introduce Noise2Void (N2V), a training scheme that takes this idea one step further. It does not require noisy image pairs, nor clean target images. Consequently, N2V allows us to train directly on the body of data to be denoised and can therefore be applied when other methods cannot. Especially interesting is the application to biomedical image data, where the acquisition of training targets, clean or noisy, is frequently not possible. We compare the performance of N2V to approaches that have either clean target images and/or noisy image pairs available. Intuitively, N2V cannot be expected to outperform methods that have more information available during training. Still, we observe that the denoising performance of Noise2Void drops in moderation and compares favorably to training-free denoising methods.",
+          "source": "https://arxiv.org/abs/1811.10980",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "1901.11365",
+          "title": "Noise2Self: Blind Denoising by Self-Supervision",
+          "abstract": "We propose a general framework for denoising high-dimensional measurements which requires no prior on the signal, no estimate of the noise, and no clean training data. The only assumption is that the noise exhibits statistical independence across different dimensions of the measurement, while the true signal exhibits some correlation. For a broad class of functions (\"$\\mathcal{J}$-invariant\"), it is then possible to estimate the performance of a denoiser from noisy data alone. This allows us to calibrate $\\mathcal{J}$-invariant versions of any parameterised denoising algorithm, from the single hyperparameter of a median filter to the millions of weights of a deep neural network. We demonstrate this on natural image and microscopy data, where we exploit noise independence between pixels, and on single-cell gene expression data, where we exploit independence between detections of individual molecules. This framework generalizes recent work on training neural nets from noisy images and on cross-validation for matrix factorization.",
+          "source": "https://arxiv.org/abs/1901.11365",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "2101.02824",
+          "title": "Neighbor2Neighbor: Self-Supervised Denoising from Single Noisy Images",
+          "abstract": "In the last few years, image denoising has benefited a lot from the fast development of neural networks. However, the requirement of large amounts of noisy-clean image pairs for supervision limits the wide use of these models. Although there have been a few attempts in training an image denoising model with only single noisy images, existing self-supervised denoising approaches suffer from inefficient network training, loss of useful information, or dependence on noise modeling. In this paper, we present a very simple yet effective method named Neighbor2Neighbor to train an effective image denoising model with only noisy images. Firstly, a random neighbor sub-sampler is proposed for the generation of training image pairs. In detail, input and target used to train a network are images sub-sampled from the same noisy image, satisfying the requirement that paired pixels of paired images are neighbors and have very similar appearance with each other. Secondly, a denoising network is trained on sub-sampled training pairs generated in the first stage, with a proposed regularizer as additional loss for better performance. The proposed Neighbor2Neighbor framework is able to enjoy the progress of state-of-the-art supervised denoising networks in network architecture design. Moreover, it avoids heavy dependence on the assumption of the noise distribution. We explain our approach from a theoretical perspective and further validate it through extensive experiments, including synthetic experiments with different noise distributions in sRGB space and real-world experiments on a denoising benchmark dataset in raw-RGB space.",
+          "source": "https://arxiv.org/abs/2101.02824",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "Training-image reconstruction from updates",
+      "original_query": "Can someone reconstruct private training images from the numerical updates shared during collaborative machine learning, even if the images stay on each device?",
+      "reformulated_query": "Gradient inversion attacks reconstructing private training images from shared gradients or parameter updates in federated learning.",
+      "required_facets": [
+        "Reconstruct training inputs from communicated gradients or closely related training updates",
+        "Input content reconstruction, not only membership or attribute inference"
+      ],
+      "anchors": [
+        {
+          "arxiv_id": "1906.08935",
+          "title": "Deep Leakage from Gradients",
+          "abstract": "Exchanging gradients is a widely used method in modern multi-node machine learning system (e.g., distributed training, collaborative learning). For a long time, people believed that gradients are safe to share: i.e., the training data will not be leaked by gradient exchange. However, we show that it is possible to obtain the private training data from the publicly shared gradients. We name this leakage as Deep Leakage from Gradient and empirically validate the effectiveness on both computer vision and natural language processing tasks. Experimental results show that our attack is much stronger than previous approaches: the recovery is pixel-wise accurate for images and token-wise matching for texts. We want to raise people's awareness to rethink the gradient's safety. Finally, we discuss several possible strategies to prevent such deep leakage. The most effective defense method is gradient pruning.",
+          "source": "https://arxiv.org/abs/1906.08935",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "2003.14053",
+          "title": "Inverting Gradients -- How easy is it to break privacy in federated   learning?",
+          "abstract": "The idea of federated learning is to collaboratively train a neural network on a server. Each user receives the current weights of the network and in turns sends parameter updates (gradients) based on local data. This protocol has been designed not only to train neural networks data-efficiently, but also to provide privacy benefits for users, as their input data remains on device and only parameter gradients are shared. But how secure is sharing parameter gradients? Previous attacks have provided a false sense of security, by succeeding only in contrived settings - even for a single image. However, by exploiting a magnitude-invariant loss along with optimization strategies based on adversarial attacks, we show that is is actually possible to faithfully reconstruct images at high resolution from the knowledge of their parameter gradients, and demonstrate that such a break of privacy is possible even for trained deep networks. We analyze the effects of architecture as well as parameters on the difficulty of reconstructing an input image and prove that any input to a fully connected layer can be reconstructed analytically independent of the remaining architecture. Finally we discuss settings encountered in practice and show that even averaging gradients over several iterations or several images does not protect the user's privacy in federated learning applications in computer vision.",
+          "source": "https://arxiv.org/abs/2003.14053",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "name": "Prediction coverage when input frequencies change",
+      "original_query": "How can prediction intervals keep their promised coverage when deployment input features have a different distribution, but the relationship between inputs and outcomes stays unchanged?",
+      "reformulated_query": "Conformal prediction with coverage guarantees under covariate shift and invariant conditional response distributions.",
+      "required_facets": [
+        "Prediction sets or intervals with coverage guarantees",
+        "Adjustment for covariate shift with unchanged conditional response"
+      ],
+      "anchors": [
+        {
+          "arxiv_id": "1904.06019",
+          "title": "Conformal Prediction Under Covariate Shift",
+          "abstract": "We extend conformal prediction methodology beyond the case of exchangeable data. In particular, we show that a weighted version of conformal prediction can be used to compute distribution-free prediction intervals for problems in which the test and training covariate distributions differ, but the likelihood ratio between these two distributions is known---or, in practice, can be estimated accurately with access to a large set of unlabeled data (test covariate points). Our weighted extension of conformal prediction also applies more generally, to settings in which the data satisfies a certain weighted notion of exchangeability. We discuss other potential applications of our new conformal methodology, including latent variable and missing data problems.",
+          "source": "https://arxiv.org/abs/1904.06019",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "2405.16594",
+          "title": "Training-Conditional Coverage Bounds under Covariate Shift",
+          "abstract": "Conformal prediction methodology has recently been extended to the covariate shift setting, where the distribution of covariates differs between training and test data. While existing results ensure that the prediction sets from these methods achieve marginal coverage above a nominal level, their coverage rate conditional on the training dataset (referred to as training-conditional coverage) remains unexplored. In this paper, we address this gap by deriving upper bounds on the tail of the training-conditional coverage distribution, offering probably approximately correct (PAC) guarantees for these methods. Our results characterize the reliability of the prediction sets in terms of the severity of distributional changes and the size of the training dataset.",
+          "source": "https://arxiv.org/abs/2405.16594",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "name": "Distant messages squeezed through graph bottlenecks",
+      "original_query": "My graph neural network needs information from distant nodes, but many messages pass through a few connections into fixed-size vectors. How can I prevent the information from getting lost?",
+      "reformulated_query": "Graph neural network over-squashing: long-range information compression at structural bottlenecks and methods to alleviate it.",
+      "required_facets": [
+        "Long-range propagation in graph neural networks",
+        "Information compression or structural bottleneck explanation or mitigation"
+      ],
+      "anchors": [
+        {
+          "arxiv_id": "2006.05205",
+          "title": "On the Bottleneck of Graph Neural Networks and its Practical   Implications",
+          "abstract": "Since the proposal of the graph neural network (GNN) by Gori et al. (2005) and Scarselli et al. (2008), one of the major problems in training GNNs was their struggle to propagate information between distant nodes in the graph. We propose a new explanation for this problem: GNNs are susceptible to a bottleneck when aggregating messages across a long path. This bottleneck causes the over-squashing of exponentially growing information into fixed-size vectors. As a result, GNNs fail to propagate messages originating from distant nodes and perform poorly when the prediction task depends on long-range interaction. In this paper, we highlight the inherent problem of over-squashing in GNNs: we demonstrate that the bottleneck hinders popular GNNs from fitting long-range signals in the training data; we further show that GNNs that absorb incoming edges equally, such as GCN and GIN, are more susceptible to over-squashing than GAT and GGNN; finally, we show that prior work, which extensively tuned GNN models of long-range problems, suffers from over-squashing, and that breaking the bottleneck improves their state-of-the-art results without any tuning or additional weights. Our code is available at https://github.com/tech-srl/bottleneck/ .",
+          "source": "https://arxiv.org/abs/2006.05205",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "2111.14522",
+          "title": "Understanding over-squashing and bottlenecks on graphs via curvature",
+          "abstract": "Most graph neural networks (GNNs) use the message passing paradigm, in which node features are propagated on the input graph. Recent works pointed to the distortion of information flowing from distant nodes as a factor limiting the efficiency of message passing for tasks relying on long-distance interactions. This phenomenon, referred to as 'over-squashing', has been heuristically attributed to graph bottlenecks where the number of $k$-hop neighbors grows rapidly with $k$. We provide a precise description of the over-squashing phenomenon in GNNs and analyze how it arises from bottlenecks in the graph. For this purpose, we introduce a new edge-based combinatorial curvature and prove that negatively curved edges are responsible for the over-squashing issue. We also propose and experimentally test a curvature-based graph rewiring method to alleviate the over-squashing.",
+          "source": "https://arxiv.org/abs/2111.14522",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "2406.03671",
+          "title": "PANDA: Expanded Width-Aware Message Passing Beyond Rewiring",
+          "abstract": "Recent research in the field of graph neural network (GNN) has identified a critical issue known as \"over-squashing,\" resulting from the bottleneck phenomenon in graph structures, which impedes the propagation of long-range information. Prior works have proposed a variety of graph rewiring concepts that aim at optimizing the spatial or spectral properties of graphs to promote the signal propagation. However, such approaches inevitably deteriorate the original graph topology, which may lead to a distortion of information flow. To address this, we introduce an expanded width-aware (PANDA) message passing, a new message passing paradigm where nodes with high centrality, a potential source of over-squashing, are selectively expanded in width to encapsulate the growing influx of signals from distant nodes. Experimental results show that our method outperforms existing rewiring methods, suggesting that selectively expanding the hidden state of nodes can be a compelling alternative to graph rewiring for addressing the over-squashing.",
+          "source": "https://arxiv.org/abs/2406.03671",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "name": "Learning with positives but no confirmed negatives",
+      "original_query": "I have some confirmed positive examples and many unlabeled examples that could belong to either class. How can I train a classifier without any confirmed negative examples?",
+      "reformulated_query": "Positive-unlabeled binary classification from labeled positive examples and an unlabeled mixture without labeled negatives.",
+      "required_facets": [
+        "Binary classification with positive and unlabeled training data",
+        "No requirement for labeled negative examples"
+      ],
+      "anchors": [
+        {
+          "arxiv_id": "1703.00593",
+          "title": "Positive-Unlabeled Learning with Non-Negative Risk Estimator",
+          "abstract": "From only positive (P) and unlabeled (U) data, a binary classifier could be trained with PU learning, in which the state of the art is unbiased PU learning. However, if its model is very flexible, empirical risks on training data will go negative, and we will suffer from serious overfitting. In this paper, we propose a non-negative risk estimator for PU learning: when getting minimized, it is more robust against overfitting, and thus we are able to use very flexible models (such as deep neural networks) given limited P data. Moreover, we analyze the bias, consistency, and mean-squared-error reduction of the proposed risk estimator, and bound the estimation error of the resulting empirical risk minimizer. Experiments demonstrate that our risk estimator fixes the overfitting problem of its unbiased counterparts.",
+          "source": "https://arxiv.org/abs/1703.00593",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "1805.07331",
+          "title": "Positive and Unlabeled Learning through Negative Selection and   Imbalance-aware Classification",
+          "abstract": "Motivated by applications in protein function prediction, we consider a challenging supervised classification setting in which positive labels are scarce and there are no explicit negative labels. The learning algorithm must thus select which unlabeled examples to use as negative training points, possibly ending up with an unbalanced learning problem. We address these issues by proposing an algorithm that combines active learning (for selecting negative examples) with imbalance-aware learning (for mitigating the label imbalance). In our experiments we observe that these two techniques operate synergistically, outperforming state-of-the-art methods on standard protein function prediction benchmarks.",
+          "source": "https://arxiv.org/abs/1805.07331",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "name": "Adapting a deployed classifier without source data",
+      "original_query": "My deployed image classifier sees corrupted images. Can it adjust using only its saved weights and incoming unlabeled images, without the original training data?",
+      "reformulated_query": "Source-free fully test-time adaptation of image classifiers using pretrained parameters and unlabeled corrupted test inputs.",
+      "required_facets": [
+        "Adapt the model at deployment using existing weights and unlabeled test data",
+        "No requirement for original source examples or labeled target data"
+      ],
+      "anchors": [
+        {
+          "arxiv_id": "2006.10726",
+          "title": "Tent: Fully Test-time Adaptation by Entropy Minimization",
+          "abstract": "A model must adapt itself to generalize to new and different data during testing. In this setting of fully test-time adaptation the model has only the test data and its own parameters. We propose to adapt by test entropy minimization (tent): we optimize the model for confidence as measured by the entropy of its predictions. Our method estimates normalization statistics and optimizes channel-wise affine transformations to update online on each batch. Tent reduces generalization error for image classification on corrupted ImageNet and CIFAR-10/100 and reaches a new state-of-the-art error on ImageNet-C. Tent handles source-free domain adaptation on digit recognition from SVHN to MNIST/MNIST-M/USPS, on semantic segmentation from GTA to Cityscapes, and on the VisDA-C benchmark. These results are achieved in one epoch of test-time optimization without altering training.",
+          "source": "https://arxiv.org/abs/2006.10726",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "2302.12400",
+          "title": "Towards Stable Test-Time Adaptation in Dynamic Wild World",
+          "abstract": "Test-time adaptation (TTA) has shown to be effective at tackling distribution shifts between training and testing data by adapting a given model on test samples. However, the online model updating of TTA may be unstable and this is often a key obstacle preventing existing TTA methods from being deployed in the real world. Specifically, TTA may fail to improve or even harm the model performance when test data have: 1) mixed distribution shifts, 2) small batch sizes, and 3) online imbalanced label distribution shifts, which are quite common in practice. In this paper, we investigate the unstable reasons and find that the batch norm layer is a crucial factor hindering TTA stability. Conversely, TTA can perform more stably with batch-agnostic norm layers, \\ie, group or layer norm. However, we observe that TTA with group and layer norms does not always succeed and still suffers many failure cases. By digging into the failure cases, we find that certain noisy test samples with large gradients may disturb the model adaption and result in collapsed trivial solutions, \\ie, assigning the same class label for all samples. To address the above collapse issue, we propose a sharpness-aware and reliable entropy minimization method, called SAR, for further stabilizing TTA from two aspects: 1) remove partial noisy samples with large gradients, 2) encourage model weights to go to a flat minimum so that the model is robust to the remaining noisy samples. Promising results demonstrate that SAR performs more stably over prior methods and is computationally efficient under the above wild test scenarios.",
+          "source": "https://arxiv.org/abs/2302.12400",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "name": "Classifying previously unseen categories from few examples",
+      "original_query": "How can an image classifier recognize new categories after seeing only one or five labeled examples per category, without collecting a large new training set?",
+      "reformulated_query": "Few-shot image classification on novel categories using one-shot or five-shot labeled support examples.",
+      "required_facets": [
+        "Image classification on novel classes",
+        "Learning or inference from only a few labeled support examples per novel class"
+      ],
+      "anchors": [
+        {
+          "arxiv_id": "1703.05175",
+          "title": "Prototypical Networks for Few-shot Learning",
+          "abstract": "We propose prototypical networks for the problem of few-shot classification, where a classifier must generalize to new classes not seen in the training set, given only a small number of examples of each new class. Prototypical networks learn a metric space in which classification can be performed by computing distances to prototype representations of each class. Compared to recent approaches for few-shot learning, they reflect a simpler inductive bias that is beneficial in this limited-data regime, and achieve excellent results. We provide an analysis showing that some simple design decisions can yield substantial improvements over recent approaches involving complicated architectural choices and meta-learning. We further extend prototypical networks to zero-shot learning and achieve state-of-the-art results on the CU-Birds dataset.",
+          "source": "https://arxiv.org/abs/1703.05175",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "1606.04080",
+          "title": "Matching Networks for One Shot Learning",
+          "abstract": "Learning from a few examples remains a key challenge in machine learning. Despite recent advances in important domains such as vision and language, the standard supervised deep learning paradigm does not offer a satisfactory solution for learning new concepts rapidly from little data. In this work, we employ ideas from metric learning based on deep neural features and from recent advances that augment neural networks with external memories. Our framework learns a network that maps a small labelled support set and an unlabelled example to its label, obviating the need for fine-tuning to adapt to new class types. We then define one-shot learning problems on vision (using Omniglot, ImageNet) and language tasks. Our algorithm improves one-shot accuracy on ImageNet from 87.6% to 93.2% and from 88.0% to 93.8% on Omniglot compared to competing approaches. We also demonstrate the usefulness of the same model on language modeling by introducing a one-shot task on the Penn Treebank.",
+          "source": "https://arxiv.org/abs/1606.04080",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "name": "Spacecraft laser-noise cancellation",
+      "original_query": "How can a space-based gravitational-wave detector cancel laser fluctuations by combining time-shifted measurements exchanged between spacecraft?",
+      "reformulated_query": "Time-delay interferometry for laser frequency noise cancellation in unequal-arm space-based gravitational-wave detectors.",
+      "required_facets": [
+        "Space-based laser interferometric gravitational-wave measurements",
+        "Delayed inter-spacecraft measurement combinations cancel laser frequency noise"
+      ],
+      "anchors": [
+        {
+          "arxiv_id": "2107.08174",
+          "title": "Bayesian Time Delay Interferometry",
+          "abstract": "Laser frequency noise (LFN) is the dominant source of noise expected in the Laser Interferometer Space Antenna (LISA) mission, at $\\sim$7 orders of magnitude greater than the typical signal expected from gravitational waves (GWs). Time-delay interferometry (TDI) suppresses LFN to an acceptable level by linearly combining measurements from individual spacecraft delayed by durations that correspond to their relative separations. Knowledge of the delay durations is crucial for TDI effectiveness. The work reported here extends upon previous studies using data-driven methods for inferring the delays during the post-processing of raw phasemeter data, also known as TDI ranging (TDIR). Our TDIR analysis uses Bayesian methods designed to ultimately be included in the LISA data model as part of a \"Global Fit\" analysis pipeline. Including TDIR as part of the Global Fit produces GW inferences which are marginalized over uncertainty in the spacecraft separations and allows for independent estimation of the spacecraft orbits. We demonstrate Markov Chain Monte Carlo (MCMC) inferences of the six time-independent delays required in the rigidly rotating approximation of the spacecraft configuration (TDI 1.5) using simulated data. The MCMC uses fractional delay interpolation (FDI) to digitally delay the raw phase meter data, and we study the sensitivity of the analysis to the filter length. Varying levels of complexity in the noise covariance matrix are also examined. Delay estimations are found to result in LFN suppression well below the level of secondary noises and constraints on the armlengths to $\\mathcal{O}(30)\\ {\\rm cm}$ over the ${\\sim}2.5\\ {\\rm Gm}$ baseline.",
+          "source": "https://arxiv.org/abs/2107.08174",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        },
+        {
+          "arxiv_id": "2212.05967",
+          "title": "Second-Generation Time-Delay Interferometry",
+          "abstract": "Time-Delay Interferometry (TDI) is the data processing technique that cancels the large laser phase fluctuations affecting the heterodyne Doppler measurements made by unequal-arm space-based gravitational wave interferometers. The space of all TDI combinations was first derived under the simplifying assumption of a stationary array, for which the three time-delay operators commute. In this model, any element of the TDI space can be written as a linear combination of four TDI variables, the generators of the \"first-generation\" TDI space. To adequately suppress the laser phase fluctuations in a realistic array configuration, the rotation of the array and the time-dependence of the six inter-spacecraft light-travel-times have to be accounted for. In the case of the Laser Interferometer Space Antenna (LISA), a joint ESA-NASA mission characterized by slowly time varying arm-lengths, it has been possible to identify data combinations that, to first order in the inter-spacecraft velocities, either exactly cancel or suppress the laser phase fluctuations below the level identified by the noise sources intrinsic to the heterodyne measurements (the so called \"secondary\" noises). Here we reanalyze the problem of exactly canceling the residual laser noise terms linear in the inter-spacecraft velocities. We find that the procedure for obtaining elements of the $2^{\\rm nd}$-generation TDI space can be generalized in an iterative way. This allows us to \"lift-up\" the generators of the $1^{\\rm st}$-generation TDI space and construct elements of the higher order TDI space.",
+          "source": "https://arxiv.org/abs/2212.05967",
+          "grade": 3,
+          "validation": "Preselected positive from primary-paper abstract; not an exhaustive gold set or independent human label."
+        }
+      ]
+    }
+  ],
+  "protocol": {
+    "rewrite_origin": "Hand-authored before pilot retrieval, informed by the intended research topics; optimistic diagnostic, not an automatic rewrite model or independent user study.",
+    "grading": "Shared per-topic relevance criteria, grade 0 unrelated, 1 background/missing required facet, 2 useful with minor limitation, 3 direct; binary relevance >=2. Automated assessment is provisional.",
+    "anchor_metrics": "Recall of the preselected known-positive set only; not corpus recall. Per-query seed set sizes vary.",
+    "fusion": "Existing evaluation.metrics.fuse(original BM25 top100, reformulated dense top100), k60 weights1; hybrid candidate union may have up to200 before selecting top100.",
+    "rerank_gate": "Run a separate offline cross-encoder trial if the rewritten hybrid top100 contains at least one preselected positive on at least6/8 research needs. Rerank the same top100 without adding anchors or using labels.",
+    "model_pilot_gate": "Only compare another document encoder on a small set if the rewritten hybrid top100 lacks any preselected positive for at least3/8 needs.",
+    "service": "API and corpus unchanged. Query reformulation, fusion comparison and any reranking remain offline experiments. No manual judgments posted to API."
+  }
+}
